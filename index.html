@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>BACKROOMS · Bigotes Group</title>
+<meta name="description" content="BACKROOMS: juego de terror psicológico para Windows creado por Bigotes Group. Despertaste en un laberinto infinito de pasillos amarillos. Algo te escucha.">
+<meta property="og:title" content="BACKROOMS · Bigotes Group">
+<meta property="og:description" content="La pared no estaba ahí. Terror psicológico para Windows. Descarga gratis la beta.">
+<meta property="og:image" content="img/captura_1.jpg">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="grano" aria-hidden="true"></div>
+
+<header class="barra">
+  <a href="#inicio" class="marca"><img src="img/icono.png" alt="" width="32" height="32"> Bigotes Group</a>
+  <nav aria-label="Secciones">
+    <a href="#juego">El juego</a>
+    <a href="#historia">Historia</a>
+    <a href="#galeria">Galería</a>
+    <a href="#descarga">Descarga</a>
+    <a href="#creditos">Créditos</a>
+  </nav>
+  <button id="btnMovimiento" class="btn-chico" type="button" aria-pressed="false">Reducir animaciones</button>
+</header>
+
+<main>
+
+<section id="inicio" class="portada">
+  <div class="niebla" aria-hidden="true"></div>
+  <div class="portada-texto">
+    <p class="estudio">Bigotes Group presenta</p>
+    <h1 class="titulo parpadeo">BACKROOMS</h1>
+    <p class="frase">“La pared no estaba ahí.”</p>
+    <p class="resumen">Te quedaste trabajando hasta tarde. Te apoyaste en la pared para descansar un segundo… y caíste en un laberinto infinito de pasillos amarillos, luces que zumban y alfombra húmeda. No estás solo.</p>
+    <div class="botones">
+      <a href="#descarga" class="btn">Descargar gratis</a>
+      <a href="#galeria" class="btn btn-borde">Ver capturas</a>
+    </div>
+    <p class="nota-portada">Beta 0.1 · Windows 10/11 · Gratis</p>
+  </div>
+</section>
+
+<section id="juego" class="seccion">
+  <h2>El juego</h2>
+  <p class="intro">BACKROOMS es un juego de <strong>terror psicológico en primera persona</strong>. No tienes armas: solo una linterna con poca batería, tus oídos y tus nervios.</p>
+  <div class="tarjetas">
+    <article class="tarjeta"><h3>Un laberinto que cambia</h3><p>Cada partida genera pasillos nuevos. Nunca recorrerás el mismo nivel dos veces.</p></article>
+    <article class="tarjeta"><h3>Sonido que te persigue</h3><p>Susurros detrás de ti, pasos que no son tuyos y golpes en las paredes. Juega con audífonos.</p></article>
+    <article class="tarjeta"><h3>Tu linterna es tu defensa</h3><p>Alumbrar a la criatura la detiene… pero gasta la batería muy rápido.</p></article>
+    <article class="tarjeta"><h3>Restablece la energía</h3><p>Encuentra 3 cajas de luz que pitan en la oscuridad y baja sus palancas para abrir la salida.</p></article>
+    <article class="tarjeta"><h3>No hagas ruido</h3><p>Correr te cansa y te delata. Si te agotas, la vista se nubla y solo puedes caminar.</p></article>
+    <article class="tarjeta"><h3>Cinemática con voz</h3><p>Una introducción narrada que te cuenta cómo llegaste aquí.</p></article>
+  </div>
+  <dl class="ficha">
+    <div><dt>Género</dt><dd>Terror psicológico · Survival horror</dd></div>
+    <div><dt>Plataforma</dt><dd>Windows 10/11 (64 bits)</dd></div>
+    <div><dt>Motor</dt><dd>Godot Engine</dd></div>
+    <div><dt>Estado</dt><dd>Beta 0.1 · en desarrollo</dd></div>
+  </dl>
+</section>
+
+<section id="historia" class="seccion historia">
+  <h2>Historia</h2>
+  <p class="hora">03:17 a.m.</p>
+  <p>La oficina estaba vacía. Solo quedaba la luz azul del monitor y el zumbido de una lámpara que parpadeaba. Te apoyaste en la pared amarilla del fondo para cerrar los ojos un segundo.</p>
+  <p>La pared cedió. Caíste.</p>
+  <p>Despiertas sobre una alfombra húmeda que huele a humedad vieja. Pasillos amarillos se repiten hasta donde alcanza la vista. A tu lado hay una nota escrita a mano: <em>“La puerta de SALIDA no tiene energía. Hay 3 cajas de luz. No corras. Y si lo ves… no dejes de alumbrarlo.”</em></p>
+  <p>A lo lejos, algo arrastra los pies.</p>
+</section>
+
+<section id="galeria" class="seccion">
+  <h2>Galería</h2>
+  <p class="intro">Toca una imagen para verla en grande.</p>
+  <div id="listaGaleria" class="galeria"></div>
+</section>
+
+<section id="descarga" class="seccion">
+  <h2>Descarga</h2>
+  <div class="descarga">
+    <div class="caja-descarga">
+      <h3>BACKROOMS · Beta 0.1</h3>
+      <ul class="datos">
+        <li><span>Versión</span> 0.1 (beta)</li>
+        <li><span>Actualizado</span> 26/11/2026</li>
+        <li><span>Tamaño</span> 108 MB (archivo .rar)</li>
+        <li><span>Plataforma</span> Windows 10/11 · 64 bits</li>
+        <li><span>Precio</span> Gratis</li>
+      </ul>
+      <a id="btnDescargar" class="btn btn-grande" href="https://github.com/FusionXp/backrooms/releases/download/v0.1/Backrooms_Beta_0.1.rar" rel="noopener">Descargar Backrooms_Beta_0.1.rar</a>
+      <p class="pequeno">El archivo se descarga desde la página oficial de lanzamientos del estudio en GitHub.</p>
+    </div>
+
+    <div class="aviso" role="note">
+      <h3>⚠ Windows te mostrará una advertencia</h3>
+      <p>Al abrir el juego, Windows puede mostrar una pantalla azul que dice <strong>“Windows protegió su PC”</strong>. Pasa con casi todos los juegos indie nuevos porque todavía no tenemos una firma digital pagada. El juego no tiene virus.</p>
+      <ol>
+        <li>Descomprime el archivo <strong>.rar</strong> (Windows 11 lo abre solo; en Windows 10 usa WinRAR o 7-Zip).</li>
+        <li>Abre <strong>Backrooms - Bigotes Group.exe</strong>.</li>
+        <li>Si sale el aviso azul, pulsa <strong>“Más información”</strong>.</li>
+        <li>Pulsa <strong>“Ejecutar de todas formas”</strong>.</li>
+      </ol>
+      <p>Solo descarga el juego desde esta página. Si alguien te lo pasa por otro lado, revisa que la huella digital coincida (abajo).</p>
+    </div>
+  </div>
+
+  <div class="requisitos">
+    <div>
+      <h3>Requisitos mínimos</h3>
+      <ul>
+        <li>Windows 10 de 64 bits</li>
+        <li>Procesador de 4 núcleos (Intel i5 / Ryzen 5 de hace unos años)</li>
+        <li>8 GB de RAM</li>
+        <li>Tarjeta gráfica compatible con Vulkan y 2 GB de memoria (GTX 1050 o similar)</li>
+        <li>500 MB libres</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Recomendados</h3>
+      <ul>
+        <li>Windows 11 de 64 bits</li>
+        <li>Procesador de 6 a 8 núcleos</li>
+        <li>16 GB de RAM</li>
+        <li>GTX 1660 / RTX 3050 o superior</li>
+        <li>Audífonos (muy recomendados)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="integridad">
+    <h3>Verificar que el archivo es el oficial</h3>
+    <p>Esta es la huella digital SHA-256 del archivo oficial. Si el archivo cambia aunque sea un poco, la huella cambia por completo.</p>
+    <div class="hash">
+      <code id="textoHash">d3af071dec144ac492155b70692fb39b914c4dd19ea6c8672f18d806e841027d</code>
+      <button id="btnCopiarHash" class="btn-chico" type="button">Copiar</button>
+    </div>
+    <p class="pequeno">Para comprobarla, abre PowerShell en la carpeta donde descargaste el archivo y escribe: <code>Get-FileHash .\Backrooms_Beta_0.1.rar</code>. El resultado debe ser igual a la huella de arriba.</p>
+  </div>
+
+  <div class="notas">
+    <h3>Novedades de la beta 0.1</h3>
+    <ul>
+      <li>Primer nivel: laberinto generado al azar con 3 cajas de luz y una salida.</li>
+      <li>Criatura con apariciones, persecución y animaciones.</li>
+      <li>Cinemática inicial narrada.</li>
+      <li>Menú con opciones de resolución (hasta 2K), modo de pantalla, VSync, límite de FPS, brillo, volumen y sensibilidad.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="creditos" class="seccion creditos">
+  <h2>Créditos</h2>
+  <p><strong>Creado por</strong><br>Joel Serrano · Anthony Lozada</p>
+  <p><strong>Estudio</strong><br>Bigotes Group</p>
+  <p class="pequeno">Motor: Godot Engine · Texturas: ambientCG (CC0) · Modelo y animaciones: Mixamo · Efectos de sonido: Pixabay</p>
+</section>
+
+<section id="privacidad" class="seccion legal">
+  <h2>Política de privacidad</h2>
+  <p>Esta página no usa cookies, no tiene formularios, no guarda datos personales y no usa herramientas de seguimiento ni publicidad. Solo recordamos en tu propio navegador si elegiste reducir las animaciones.</p>
+  <p>La página está alojada en GitHub Pages y el juego se descarga desde GitHub. GitHub puede registrar datos técnicos de la conexión (como tu dirección IP) según su propia política de privacidad. El juego no se conecta a internet ni envía datos.</p>
+</section>
+
+<section id="terminos" class="seccion legal">
+  <h2>Términos de uso</h2>
+  <p>BACKROOMS es gratis para jugar. No está permitido vender el juego, modificarlo ni volver a publicarlo como si fuera propio. Puedes compartir el enlace de esta página.</p>
+  <p>Es una versión beta: puede tener errores. Se entrega tal cual, sin garantías. Contiene escenas de terror y sustos; no se recomienda para personas sensibles a este tipo de contenido.</p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <img src="img/logo.png" alt="Logo de Bigotes Group" width="120" height="75" class="logo-pie">
+  <p>© 2026 Bigotes Group. All rights reserved.</p>
+  <p>BACKROOMS is developed and published by Bigotes Group.</p>
+  <nav aria-label="Enlaces legales">
+    <a href="#privacidad">Privacidad</a>
+    <a href="#terminos">Términos</a>
+    <a href="#creditos">Créditos</a>
+  </nav>
+</footer>
+
+<div id="visor" class="visor oculto" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <button id="btnCerrarVisor" class="visor-cerrar" type="button" aria-label="Cerrar">✕</button>
+  <button id="btnAnterior" class="visor-flecha izquierda" type="button" aria-label="Anterior">‹</button>
+  <img id="imagenVisor" src="" alt="">
+  <button id="btnSiguiente" class="visor-flecha derecha" type="button" aria-label="Siguiente">›</button>
+</div>
+
+<div id="mensaje" class="mensaje oculto" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
