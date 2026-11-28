@@ -217,6 +217,7 @@ body.cargado .nivel.revelar.visible { transition: opacity 0.8s ease var(--retras
 body.cargado .nivel.revelar.visible:hover { transform: translateY(-6px); }
 .tarjetas .revelar:nth-child(2), .niveles .revelar:nth-child(2) { --retraso: 0.1s; }
 .tarjetas .revelar:nth-child(3), .niveles .revelar:nth-child(3) { --retraso: 0.2s; }
+.niveles .revelar:nth-child(4) { --retraso: 0.3s; }
 .tarjetas .revelar:nth-child(4) { --retraso: 0.3s; }
 .tarjetas .revelar:nth-child(5) { --retraso: 0.4s; }
 .tarjetas .revelar:nth-child(6) { --retraso: 0.5s; }
@@ -237,6 +238,15 @@ body.cargado .nivel.revelar.visible:hover { transform: translateY(-6px); }
     radial-gradient(ellipse 15% 6% at 70% 80%, rgba(255,255,255,0.4), transparent),
     radial-gradient(ellipse 25% 7% at 50% 90%, rgba(180,255,235,0.4), transparent);
   animation: agua 6s ease-in-out infinite alternate;
+}
+.apagon {
+  position: absolute; inset: 0; pointer-events: none; background: #000; opacity: 0;
+  animation: apagon 7s steps(1) infinite;
+}
+@keyframes apagon {
+  0%, 62%, 64%, 66%, 73%, 100% { opacity: 0; }
+  63%, 65% { opacity: 0.85; }
+  67%, 72% { opacity: 0.95; }
 }
 @keyframes agua { from { transform: translate(-4%, 0) scale(1); } to { transform: translate(4%, -2%) scale(1.1); } }
 .etiqueta { color: var(--agua); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; margin: 0 0 6px; }
@@ -277,7 +287,7 @@ body.cargado .nivel.revelar.visible:hover { transform: translateY(-6px); }
 
 /* ---------- Niveles ---------- */
 
-.niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.niveles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
 .nivel {
   position: relative; overflow: hidden; display: block; text-align: left;
   min-height: 380px; padding: 0; border: 1px solid #2a251f; border-radius: 6px;
@@ -460,6 +470,9 @@ details.version[open] summary::after { transform: rotate(45deg); }
 
 /* ---------- Celulares ---------- */
 
+@media (max-width: 1200px) {
+  .niveles { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 900px) {
   .novedad { grid-template-columns: 1fr; }
   .niveles { grid-template-columns: 1fr; }

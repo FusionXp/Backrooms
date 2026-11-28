@@ -1,4 +1,6 @@
 const capturas = [
+  { id: "captura_bombilla", archivo: "img/captura_bombilla.jpg", texto: "Nivel 3 · La última bombilla", nivel: "3" },
+  { id: "captura_tubo", archivo: "img/captura_tubo.jpg", texto: "Nivel 3 · El tubo por el que caíste", nivel: "3" },
   { id: "captura_piscinas", archivo: "img/captura_piscinas.jpg", texto: "Nivel 2 · Las Piscinas", nivel: "2" },
   { id: "captura_zona_segura", archivo: "img/captura_zona_segura.jpg", texto: "Nivel 1 · La zona segura", nivel: "1" },
   { id: "captura_sonriente", archivo: "img/captura_sonriente.jpg", texto: "Nivel 1 · El Sonriente en la oscuridad", nivel: "1" },
