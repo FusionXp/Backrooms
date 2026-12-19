@@ -1,0 +1,13 @@
+/* Reveal on scroll */
+
+body.is-ready .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease var(--delay, 0s), transform 0.8s ease var(--delay, 0s); }
+body.is-ready .reveal.is-visible { opacity: 1; transform: none; }
+body.is-ready .card.reveal.is-visible { transition: opacity 0.8s ease var(--delay, 0s), transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s; }
+body.is-ready .level.reveal.is-visible { transition: opacity 0.8s ease var(--delay, 0s), transform 0.4s, box-shadow 0.4s, border-color 0.4s; }
+body.is-ready .level.reveal.is-visible:hover { transform: translateY(-6px); }
+.cards .reveal:nth-child(2), .levels .reveal:nth-child(2) { --delay: 0.1s; }
+.cards .reveal:nth-child(3), .levels .reveal:nth-child(3) { --delay: 0.2s; }
+.levels .reveal:nth-child(4) { --delay: 0.3s; }
+.cards .reveal:nth-child(4) { --delay: 0.3s; }
+.cards .reveal:nth-child(5) { --delay: 0.4s; }
+.cards .reveal:nth-child(6) { --delay: 0.5s; }

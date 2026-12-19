@@ -1,0 +1,20 @@
+/* Controls */
+
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 30px; margin-top: 24px; }
+.key-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #1d1a16; }
+.key-row span { margin-left: 10px; color: #bdb4a4; }
+kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 42px; height: 42px; padding: 0 10px;
+  background: linear-gradient(#24201b, #181512); color: #eee5cf;
+  border: 1px solid #3c352c; border-bottom-width: 4px; border-radius: 6px;
+  font-family: var(--font-text); font-weight: 700; font-size: 0.9rem;
+  transition: transform 0.08s, border-bottom-width 0.08s, background 0.15s, box-shadow 0.15s, color 0.15s;
+}
+kbd.wide { min-width: 70px; }
+kbd.space { min-width: 150px; }
+kbd.is-pressed {
+  transform: translateY(3px); border-bottom-width: 1px;
+  background: var(--red); color: #fff; border-color: var(--red-light);
+  box-shadow: 0 0 18px rgba(194, 35, 35, 0.7);
+}

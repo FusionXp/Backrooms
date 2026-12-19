@@ -1,0 +1,32 @@
+/* Download */
+
+.download { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+.download-box, .notice, .integrity, .requirements > div, .release { background: var(--grey); border: 1px solid #241f1a; border-radius: 6px; padding: 22px; }
+.download-box { border-color: #4a1a16; box-shadow: 0 0 60px rgba(142, 17, 17, 0.15); }
+.download-box h3, .notice h3 { margin-top: 0; }
+.specs { list-style: none; padding: 0; margin: 0; }
+.specs li { display: flex; justify-content: space-between; border-bottom: 1px solid #221e19; padding: 8px 0; }
+.specs span { color: var(--muted); }
+.notice { border-color: #5c1717; background: #160a09; }
+.notice h3 { color: #f0b7a8; }
+.notice ol { padding-left: 20px; }
+.small { color: var(--muted); font-size: 0.85rem; }
+.requirements { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.requirements h3 { margin-top: 0; }
+.integrity, .changelog { margin-top: 20px; }
+.integrity h3, .changelog h3 { margin-top: 0; }
+.hash { display: flex; gap: 10px; align-items: center; background: #0b0a08; border: 1px solid #2a251f; padding: 10px 12px; border-radius: 4px; }
+.hash code { word-break: break-all; color: var(--yellow); font-size: 0.85rem; flex: 1; }
+
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--red-light), #2a251f); }
+.release { position: relative; margin-bottom: 14px; }
+.release::before { content: ""; position: absolute; left: -26px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--black); border: 2px solid var(--red-light); }
+.release:first-child::before { background: var(--red-light); box-shadow: 0 0 12px var(--red-light); }
+.release-title { font-family: var(--font-display); font-size: 1.3rem; color: #eee5cf; margin: 0; cursor: default; }
+.release-title span { font-family: var(--font-text); font-size: 0.8rem; color: var(--muted); margin-left: 8px; }
+details.release summary { cursor: pointer; list-style: none; }
+details.release summary::-webkit-details-marker { display: none; }
+details.release summary::after { content: "+"; float: right; color: var(--muted); transition: transform 0.3s; }
+details.release[open] summary::after { transform: rotate(45deg); }
+.release ul { margin: 12px 0 0; color: #bdb4a4; }

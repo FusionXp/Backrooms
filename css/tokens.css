@@ -1,0 +1,19 @@
+/* Design tokens */
+
+:root {
+  --black: #050403;
+  --grey: #141210;
+  --grey-light: #1f1c18;
+  --text: #d8d2c4;
+  --muted: #a39b8d;
+  --yellow: #c9b25c;
+  --red: #8e1111;
+  --red-light: #c22323;
+  --red-text: #e5675c;
+  --aqua: #6fd6bd;
+
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-text: "Inter", system-ui, sans-serif;
+
+  color-scheme: dark;
+}

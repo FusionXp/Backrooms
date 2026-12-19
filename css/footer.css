@@ -1,0 +1,23 @@
+/* Credits, footer and back-to-top button */
+
+.credits-list { display: flex; gap: 60px; flex-wrap: wrap; }
+.credits p { font-size: 1.05rem; }
+.legal p { color: #a9a090; max-width: 760px; }
+.legal h2 { font-size: 1.6rem; }
+
+.site-footer { text-align: center; padding: 50px 20px 40px; border-top: 1px solid #1f1b17; color: var(--muted); font-size: 0.9rem; margin-top: 40px; }
+.footer-logo { image-rendering: pixelated; opacity: 0.85; height: auto; transition: transform 0.4s, opacity 0.4s; }
+.footer-logo:hover { transform: scale(1.1) rotate(-3deg); opacity: 1; }
+.site-footer nav { display: flex; gap: 18px; justify-content: center; margin-top: 10px; }
+
+.back-to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 41;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--red); color: #fff; text-decoration: none; font-size: 1.3rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translateY(20px) scale(0.8); pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+}
+.back-to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { background: var(--red-light); }

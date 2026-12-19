@@ -1,0 +1,28 @@
+/* Sections, cards and facts */
+
+.section { max-width: 1080px; margin: 0 auto; padding: 90px 24px 40px; }
+.intro { color: #bdb4a4; max-width: 720px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 28px 0; }
+.card {
+  position: relative; overflow: hidden;
+  background: var(--grey); border: 1px solid #241f1a; border-top: 2px solid var(--red);
+  padding: 22px; border-radius: 6px;
+  transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s;
+  --glow-x: 50%; --glow-y: 50%;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(201, 178, 92, 0.16), transparent 55%);
+}
+.card:hover { border-color: #3a3128; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.card:hover::before { opacity: 1; }
+.icon { display: inline-block; font-size: 1.6rem; color: var(--red-light); margin-bottom: 6px; transition: transform 0.4s; }
+.card:hover .icon { transform: scale(1.2) rotate(-6deg); }
+.card h3 { margin: 0 0 8px; color: #eee5cf; font-size: 1.15rem; }
+.card p { margin: 0; color: #b1a898; font-size: 0.95rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
+.facts div { background: var(--grey-light); padding: 14px; border-radius: 6px; }
+.facts dt { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.facts dd { margin: 4px 0 0; }

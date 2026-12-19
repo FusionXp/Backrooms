@@ -3,94 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>BACKROOMS · Bigotes Group</title>
 <meta name="description" content="BACKROOMS: juego de terror psicológico para Windows creado por Bigotes Group. Cuatro niveles, cuatro criaturas. Nuevo en la beta 0.4: Luces Apagadas.">
+<link rel="canonical" href="https://fusionxp.github.io/Backrooms/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Bigotes Group">
+<meta property="og:url" content="https://fusionxp.github.io/Backrooms/">
 <meta property="og:title" content="BACKROOMS · Beta 0.4 · Bigotes Group">
-<meta property="og:description" content="La pared no estaba ahí. Terror psicológico para Windows. Nuevo nivel: Las Piscinas. Descarga gratis la beta.">
-<meta property="og:image" content="img/captura_piscinas.jpg">
+<meta property="og:description" content="La pared no estaba ahí. Terror psicológico para Windows. Nuevo nivel: Luces Apagadas. Descarga gratis la beta.">
+<meta property="og:image" content="https://fusionxp.github.io/Backrooms/img/cover.jpg">
+<meta property="og:image:alt" content="Un pasillo amarillo de los Backrooms con el título BACKROOMS">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050403">
-<link rel="icon" href="img/icono.png">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="estilos.css">
+<link rel="preload" href="fonts/special-elite-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/reveal.css">
+<link rel="stylesheet" href="css/news.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/levels.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/download.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/viewer.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
-<div class="grano" aria-hidden="true"></div>
-<div id="barraProgreso" class="barra-progreso" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" class="progress-bar" aria-hidden="true"></div>
 
-<header class="barra" id="barra">
-  <a href="#inicio" class="marca"><img src="img/icono.png" alt="" width="32" height="32"> Bigotes Group</a>
-  <button id="btnMenu" class="btn-menu" type="button" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir menú">
+<header class="site-header" id="site-header">
+  <a href="#home" class="brand"><img src="img/icon.png" alt="" width="32" height="32"> Bigotes Group</a>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menú">
     <span></span><span></span><span></span>
   </button>
-  <nav id="menuPrincipal" class="menu" aria-label="Secciones">
-    <a href="#novedad">Novedad</a>
-    <a href="#juego">El juego</a>
-    <a href="#niveles">Niveles</a>
-    <a href="#galeria">Galería</a>
-    <a href="#controles">Controles</a>
-    <a href="#descarga" class="menu-descarga">Descargar</a>
+  <nav id="main-menu" class="menu" aria-label="Secciones">
+    <a href="#news">Novedad</a>
+    <a href="#game">El juego</a>
+    <a href="#levels">Niveles</a>
+    <a href="#story">Historia</a>
+    <a href="#gallery">Galería</a>
+    <a href="#controls">Controles</a>
+    <a href="#download" class="menu-download">Descargar</a>
   </nav>
-  <button id="btnMovimiento" class="btn-chico" type="button" aria-pressed="false">Reducir animaciones</button>
+  <button id="motion-toggle" class="btn-small motion-toggle" type="button" aria-pressed="false">Reducir animaciones</button>
 </header>
 
-<main>
+<main id="main">
 
-<section id="inicio" class="portada">
-  <div id="fondoPortada" class="portada-fondo" aria-hidden="true"></div>
-  <div class="niebla" aria-hidden="true"></div>
-  <div class="portada-texto">
-    <p class="insignia aparecer">NUEVO · Nivel 3: Luces Apagadas</p>
-    <p class="estudio aparecer">Bigotes Group presenta</p>
-    <h1 class="titulo parpadeo" data-texto="BACKROOMS">BACKROOMS</h1>
-    <p class="frase aparecer">“La pared no estaba ahí.”</p>
-    <p class="resumen aparecer">Te apoyaste en la pared para descansar un segundo… y caíste en un laberinto infinito. Pasillos amarillos, oficinas abandonadas, piscinas que no terminan nunca y ahora una oscuridad total donde algo habla con tu voz. No estás solo.</p>
-    <div class="botones aparecer">
-      <a href="#descarga" class="btn">Descargar gratis</a>
-      <a href="#galeria" class="btn btn-borde">Ver capturas</a>
+<section id="home" class="hero">
+  <div id="hero-bg" class="hero-bg" aria-hidden="true"></div>
+  <div class="fog" aria-hidden="true"></div>
+  <div class="hero-text" id="hero-text">
+    <p class="badge appear">NUEVO · Nivel 3: Luces Apagadas</p>
+    <p class="studio appear">Bigotes Group presenta</p>
+    <h1 class="title flicker" data-text="BACKROOMS">BACKROOMS</h1>
+    <p class="tagline appear">“La pared no estaba ahí.”</p>
+    <p class="summary appear">Te apoyaste en la pared para descansar un segundo… y caíste en un laberinto infinito. Pasillos amarillos, oficinas abandonadas, piscinas que no terminan nunca y ahora una oscuridad total donde algo habla con tu voz. No estás solo.</p>
+    <div class="actions appear">
+      <a href="#download" class="btn">Descargar gratis</a>
+      <a href="#gallery" class="btn btn-outline">Ver capturas</a>
     </div>
-    <p class="nota-portada aparecer">Beta 0.4 · Windows 10/11 · Gratis</p>
+    <p class="hero-note appear">Beta 0.4 · Windows 10/11 · Gratis</p>
   </div>
-  <a href="#novedad" class="bajar" aria-label="Bajar a la siguiente sección"><span></span></a>
+  <a href="#news" class="scroll-hint" aria-label="Bajar a la siguiente sección"><span></span></a>
 </section>
 
-<section id="novedad" class="novedad">
-  <div class="novedad-imagen revelar">
-    <img src="img/captura_bombilla.jpg" alt="Luces Apagadas: una bombilla sola en un pasillo de concreto con el escrito YA ESTUVE AQUÍ" loading="lazy" data-ampliar="captura_bombilla">
-    <div class="apagon" aria-hidden="true"></div>
-  </div>
-  <div class="novedad-texto revelar">
-    <p class="etiqueta">Nuevo en la beta 0.4</p>
+<section id="news" class="news">
+  <a class="news-image reveal" href="img/level3-bulb.jpg" data-open="level3-bulb">
+    <img src="img/level3-bulb.jpg" alt="Luces Apagadas: una bombilla sola en un pasillo de concreto con el escrito YA ESTUVE AQUÍ" width="873" height="497" loading="lazy">
+    <span class="blackout" aria-hidden="true"></span>
+  </a>
+  <div class="news-text reveal">
+    <p class="eyebrow">Nuevo en la beta 0.4</p>
     <h2>Nivel 3 · Luces Apagadas</h2>
     <p>El desagüe te escupe en un laberinto de concreto sin una sola luz. Arriba queda el tubo por el que caíste. Abajo, en la oscuridad, alguien repite tus palabras con tu propia voz.</p>
-    <ul class="lista-puntos">
+    <ul class="bullet-list">
       <li><strong>Los Imitadores</strong> solo se ven con la visión nocturna. Mientras los miras no se mueven… cuando dejas de mirar, sí.</li>
       <li><strong>No sigas las voces.</strong> Te llaman por tu nombre y te piden ayuda con tu voz.</li>
       <li><strong>Encuentra 3 radios</strong> que dictan un código y escapa en el ascensor de servicio.</li>
       <li><strong>Barras de luz</strong> para lanzar (clic derecho) y <strong>rebobinar la cámara</strong> (R) para ver lo que te seguía.</li>
       <li>Si te quedas quieto en la oscuridad, algo se acerca.</li>
     </ul>
-    <a href="#descarga" class="btn">Jugar la beta 0.4</a>
+    <a href="#download" class="btn">Jugar la beta 0.4</a>
   </div>
 </section>
 
-<section id="juego" class="seccion">
-  <h2 class="revelar">El juego</h2>
-  <p class="intro revelar">BACKROOMS es un juego de <strong>terror psicológico en primera persona</strong>. No tienes armas: solo una linterna que se agota, una cámara vieja, tus oídos y tus nervios.</p>
-  <div class="tarjetas">
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">▦</span><h3>Un laberinto que cambia</h3><p>Cada partida genera pasillos nuevos. Nunca recorrerás el mismo nivel dos veces.</p></article>
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">◉</span><h3>Cámara con visión nocturna</h3><p>Una cámara de video antigua que ve en la oscuridad y puede rebobinar lo que pasó detrás de ti. A veces falla y hay que darle un golpe.</p></article>
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">◐</span><h3>Linterna de 4 minutos</h3><p>La batería no se recarga. Úsala cuando de verdad la necesites.</p></article>
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">∿</span><h3>Sonido que te persigue</h3><p>Susurros detrás de ti, pasos que no son tuyos y voces grabadas. Juega con audífonos.</p></article>
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">☠</span><h3>Cuatro criaturas</h3><p>Cada nivel tiene su propio monstruo, con su forma de cazar y su propio grito.</p></article>
-    <article class="tarjeta revelar inclinar"><span class="icono" aria-hidden="true">✦</span><h3>Cordura</h3><p>Si pierdes la cordura empiezan las alucinaciones, los apagones y las cosas que no deberían estar ahí.</p></article>
+<section id="game" class="section">
+  <h2 class="reveal">El juego</h2>
+  <p class="intro reveal">BACKROOMS es un juego de <strong>terror psicológico en primera persona</strong>. No tienes armas: solo una linterna que se agota, una cámara vieja, tus oídos y tus nervios.</p>
+  <div class="cards">
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">▦</span><h3>Un laberinto que cambia</h3><p>Cada partida genera pasillos nuevos. Nunca recorrerás el mismo nivel dos veces.</p></article>
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">◉</span><h3>Cámara con visión nocturna</h3><p>Una cámara de video antigua que ve en la oscuridad y puede rebobinar lo que pasó detrás de ti. A veces falla y hay que darle un golpe.</p></article>
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">◐</span><h3>Linterna de 4 minutos</h3><p>La batería no se recarga. Úsala cuando de verdad la necesites.</p></article>
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">∿</span><h3>Sonido que te persigue</h3><p>Susurros detrás de ti, pasos que no son tuyos y voces grabadas. Juega con audífonos.</p></article>
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">☠</span><h3>Cuatro criaturas</h3><p>Cada nivel tiene su propio monstruo, con su forma de cazar y su propio grito.</p></article>
+    <article class="card reveal tilt"><span class="icon" aria-hidden="true">✦</span><h3>Cordura</h3><p>Si pierdes la cordura empiezan las alucinaciones, los apagones y las cosas que no deberían estar ahí.</p></article>
   </div>
-  <dl class="ficha revelar">
+  <dl class="facts reveal">
     <div><dt>Género</dt><dd>Terror psicológico · Survival horror</dd></div>
     <div><dt>Plataforma</dt><dd>Windows 10/11 (64 bits)</dd></div>
     <div><dt>Motor</dt><dd>Godot Engine</dd></div>
@@ -98,112 +124,113 @@
   </dl>
 </section>
 
-<section id="niveles" class="seccion">
-  <h2 class="revelar">Niveles</h2>
-  <p class="intro revelar">Toca un nivel para ver su captura en grande.</p>
-  <div class="niveles">
-    <button type="button" class="nivel revelar" data-ampliar="captura_1">
-      <img src="img/captura_1.jpg" alt="" loading="lazy">
-      <span class="nivel-numero">00</span>
-      <span class="nivel-info">
-        <span class="nivel-nombre">El Lobby</span>
-        <span class="nivel-texto">Pasillos amarillos y alfombra húmeda. Enciende 3 cajas de luz para abrir la salida.</span>
-        <span class="nivel-enemigo">Criatura: la sombra que se acerca</span>
+<section id="levels" class="section">
+  <h2 class="reveal">Niveles</h2>
+  <p class="intro reveal">Toca un nivel para ver su captura en grande.</p>
+  <div class="levels">
+    <a class="level reveal" href="img/level0-corridor.jpg" data-open="level0-corridor">
+      <img src="img/level0-corridor.jpg" alt="" width="623" height="381" loading="lazy">
+      <span class="level-number">00</span>
+      <span class="level-info">
+        <span class="level-name">El Lobby</span>
+        <span class="level-text">Pasillos amarillos y alfombra húmeda. Enciende 3 cajas de luz para abrir la salida.</span>
+        <span class="level-enemy">Criatura: la sombra que se acerca</span>
       </span>
-    </button>
-    <button type="button" class="nivel revelar" data-ampliar="captura_zona_segura">
-      <img src="img/captura_zona_segura.jpg" alt="" loading="lazy">
-      <span class="nivel-numero">01</span>
-      <span class="nivel-info">
-        <span class="nivel-nombre">Zona Habitable</span>
-        <span class="nivel-texto">Bodegas de concreto, luces que se apagan y oficinas donde refugiarte.</span>
-        <span class="nivel-enemigo">Criatura: el Sonriente</span>
+    </a>
+    <a class="level reveal" href="img/level1-safe-zone.jpg" data-open="level1-safe-zone">
+      <img src="img/level1-safe-zone.jpg" alt="" width="1487" height="874" loading="lazy">
+      <span class="level-number">01</span>
+      <span class="level-info">
+        <span class="level-name">Zona Habitable</span>
+        <span class="level-text">Bodegas de concreto, luces que se apagan y oficinas donde refugiarte.</span>
+        <span class="level-enemy">Criatura: el Sonriente</span>
       </span>
-    </button>
-    <button type="button" class="nivel revelar" data-ampliar="captura_piscinas">
-      <img src="img/captura_piscinas.jpg" alt="" loading="lazy">
-      <span class="nivel-numero">02</span>
-      <span class="nivel-info">
-        <span class="nivel-nombre">Las Piscinas</span>
-        <span class="nivel-texto">Agua, azulejo y válvulas. Bucea, escóndete en lo alto y encuentra el desagüe.</span>
-        <span class="nivel-enemigo">Criatura: el Ahogado</span>
+    </a>
+    <a class="level reveal" href="img/level2-pools.jpg" data-open="level2-pools">
+      <img src="img/level2-pools.jpg" alt="" width="1600" height="738" loading="lazy">
+      <span class="level-number">02</span>
+      <span class="level-info">
+        <span class="level-name">Las Piscinas</span>
+        <span class="level-text">Agua, azulejo y válvulas. Bucea, escóndete en lo alto y encuentra el desagüe.</span>
+        <span class="level-enemy">Criatura: el Ahogado</span>
       </span>
-    </button>
-    <button type="button" class="nivel nivel-nuevo revelar" data-ampliar="captura_bombilla">
-      <img src="img/captura_bombilla.jpg" alt="" loading="lazy">
-      <span class="nivel-numero">03</span>
-      <span class="nivel-info">
-        <span class="nivel-nombre">Luces Apagadas <em>nuevo</em></span>
-        <span class="nivel-texto">Oscuridad total. Sigue los pitidos de 3 radios, no sigas las voces y llega al ascensor.</span>
-        <span class="nivel-enemigo">Criatura: los Imitadores</span>
+    </a>
+    <a class="level level-new reveal" href="img/level3-bulb.jpg" data-open="level3-bulb">
+      <img src="img/level3-bulb.jpg" alt="" width="873" height="497" loading="lazy">
+      <span class="level-number">03</span>
+      <span class="level-info">
+        <span class="level-name">Luces Apagadas <em>nuevo</em></span>
+        <span class="level-text">Oscuridad total. Sigue los pitidos de 3 radios, no sigas las voces y llega al ascensor.</span>
+        <span class="level-enemy">Criatura: los Imitadores</span>
       </span>
-    </button>
+    </a>
   </div>
 </section>
 
-<section id="historia" class="seccion historia">
-  <h2 class="revelar">Historia</h2>
-  <p class="hora" id="hora" data-texto="03:17 a.m.">03:17 a.m.</p>
-  <p class="revelar">La oficina estaba vacía. Solo quedaba la luz azul del monitor y el zumbido de una lámpara que parpadeaba. Te apoyaste en la pared amarilla del fondo para cerrar los ojos un segundo.</p>
-  <p class="revelar golpe">La pared cedió. Caíste.</p>
-  <p class="revelar">Despiertas sobre una alfombra húmeda. Pasillos amarillos se repiten hasta donde alcanza la vista. Alguien estuvo aquí antes que tú: dejó una nota, una cámara… y no logró salir.</p>
-  <p class="revelar">A lo lejos, algo arrastra los pies.</p>
-  <p class="revelar golpe">Y más abajo, en la oscuridad, alguien te llama con tu propia voz.</p>
+<section id="story" class="section story">
+  <h2 class="reveal">Historia</h2>
+  <p class="clock" id="clock" data-text="03:17 a.m."><span class="sr-only">03:17 a.m.</span><span id="clock-typed" aria-hidden="true">03:17 a.m.</span></p>
+  <p class="reveal">La oficina estaba vacía. Solo quedaba la luz azul del monitor y el zumbido de una lámpara que parpadeaba. Te apoyaste en la pared amarilla del fondo para cerrar los ojos un segundo.</p>
+  <p class="reveal jolt">La pared cedió. Caíste.</p>
+  <p class="reveal">Despiertas sobre una alfombra húmeda. Pasillos amarillos se repiten hasta donde alcanza la vista. Alguien estuvo aquí antes que tú: dejó una nota, una cámara… y no logró salir.</p>
+  <p class="reveal">A lo lejos, algo arrastra los pies.</p>
+  <p class="reveal jolt">Y más abajo, en la oscuridad, alguien te llama con tu propia voz.</p>
 </section>
 
-<section id="galeria" class="seccion">
-  <h2 class="revelar">Galería</h2>
-  <div class="filtros revelar" role="group" aria-label="Filtrar capturas">
-    <button type="button" class="filtro activo" data-filtro="todas">Todas</button>
-    <button type="button" class="filtro" data-filtro="0">Nivel 0</button>
-    <button type="button" class="filtro" data-filtro="1">Nivel 1</button>
-    <button type="button" class="filtro" data-filtro="2">Nivel 2</button>
-    <button type="button" class="filtro" data-filtro="3">Nivel 3</button>
+<section id="gallery" class="section">
+  <h2 class="reveal">Galería</h2>
+  <div class="filters reveal" role="group" aria-label="Filtrar capturas">
+    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Todas</button>
+    <button type="button" class="filter" data-filter="0" aria-pressed="false">Nivel 0</button>
+    <button type="button" class="filter" data-filter="1" aria-pressed="false">Nivel 1</button>
+    <button type="button" class="filter" data-filter="2" aria-pressed="false">Nivel 2</button>
+    <button type="button" class="filter" data-filter="3" aria-pressed="false">Nivel 3</button>
   </div>
-  <div id="listaGaleria" class="galeria"></div>
+  <div id="gallery-list" class="gallery"></div>
+  <noscript><p class="small">Activa JavaScript para ver la galería con filtros. Las capturas están en la carpeta <code>img</code> del repositorio.</p></noscript>
 </section>
 
-<section id="controles" class="seccion">
-  <h2 class="revelar">Controles</h2>
-  <p class="intro revelar">Prueba: presiona las teclas en tu teclado y se iluminan aquí.</p>
-  <div class="teclas revelar">
-    <div class="tecla-fila"><kbd data-tecla="w">W</kbd><kbd data-tecla="a">A</kbd><kbd data-tecla="s">S</kbd><kbd data-tecla="d">D</kbd><span>Caminar</span></div>
-    <div class="tecla-fila"><kbd data-tecla="shift" class="ancha">Shift</kbd><span>Correr (hace ruido)</span></div>
-    <div class="tecla-fila"><kbd data-tecla="control" class="ancha">Ctrl</kbd><span>Caminar lento · bucear</span></div>
-    <div class="tecla-fila"><kbd data-tecla=" " class="espacio">Espacio</kbd><span>Subir nadando</span></div>
-    <div class="tecla-fila"><kbd data-tecla="q">Q</kbd><kbd data-tecla="e">E</kbd><span>Asomarse por las esquinas</span></div>
-    <div class="tecla-fila"><kbd data-tecla="f">F</kbd><span>Linterna</span></div>
-    <div class="tecla-fila"><kbd data-tecla="c">C</kbd><span>Cámara de video</span></div>
-    <div class="tecla-fila"><kbd data-tecla="n">N</kbd><span>Visión nocturna</span></div>
-    <div class="tecla-fila"><kbd data-tecla="g">G</kbd><span>Golpear la cámara si falla</span></div>
-    <div class="tecla-fila"><kbd data-tecla="tab" class="ancha">TAB</kbd><span>Ver el objetivo</span></div>
-    <div class="tecla-fila"><kbd data-tecla="r">R</kbd><span>Rebobinar la cámara (Nivel 3)</span></div>
-    <div class="tecla-fila"><kbd class="ancha">Clic</kbd><span>Usar · recoger</span></div>
-    <div class="tecla-fila"><kbd class="ancha">Clic der.</kbd><span>Lanzar barra de luz (Nivel 3)</span></div>
-    <div class="tecla-fila"><kbd data-tecla="escape" class="ancha">Esc</kbd><span>Pausa</span></div>
+<section id="controls" class="section">
+  <h2 class="reveal">Controles</h2>
+  <p class="intro reveal">Prueba: presiona las teclas en tu teclado y se iluminan aquí.</p>
+  <div class="keys reveal">
+    <div class="key-row"><kbd data-key="w">W</kbd><kbd data-key="a">A</kbd><kbd data-key="s">S</kbd><kbd data-key="d">D</kbd><span>Caminar</span></div>
+    <div class="key-row"><kbd data-key="shift" class="wide">Shift</kbd><span>Correr (hace ruido)</span></div>
+    <div class="key-row"><kbd data-key="control" class="wide">Ctrl</kbd><span>Caminar lento · bucear</span></div>
+    <div class="key-row"><kbd data-key=" " class="space">Espacio</kbd><span>Subir nadando</span></div>
+    <div class="key-row"><kbd data-key="q">Q</kbd><kbd data-key="e">E</kbd><span>Asomarse por las esquinas</span></div>
+    <div class="key-row"><kbd data-key="f">F</kbd><span>Linterna</span></div>
+    <div class="key-row"><kbd data-key="c">C</kbd><span>Cámara de video</span></div>
+    <div class="key-row"><kbd data-key="n">N</kbd><span>Visión nocturna</span></div>
+    <div class="key-row"><kbd data-key="g">G</kbd><span>Golpear la cámara si falla</span></div>
+    <div class="key-row"><kbd data-key="tab" class="wide">TAB</kbd><span>Ver el objetivo</span></div>
+    <div class="key-row"><kbd data-key="r">R</kbd><span>Rebobinar la cámara (Nivel 3)</span></div>
+    <div class="key-row"><kbd class="wide">Clic</kbd><span>Usar · recoger</span></div>
+    <div class="key-row"><kbd class="wide">Clic der.</kbd><span>Lanzar barra de luz (Nivel 3)</span></div>
+    <div class="key-row"><kbd data-key="escape" class="wide">Esc</kbd><span>Pausa</span></div>
   </div>
 </section>
 
-<section id="descarga" class="seccion">
-  <h2 class="revelar">Descarga</h2>
-  <div class="descarga">
-    <div class="caja-descarga revelar">
-      <p class="etiqueta">Última versión</p>
+<section id="download" class="section">
+  <h2 class="reveal">Descarga</h2>
+  <div class="download">
+    <div class="download-box reveal">
+      <p class="eyebrow">Última versión</p>
       <h3>BACKROOMS · Beta 0.4</h3>
-      <ul class="datos">
+      <ul class="specs">
         <li><span>Versión</span> 0.4 (beta)</li>
         <li><span>Actualizado</span> 28/11/2026</li>
         <li><span>Tamaño</span> 228 MB (archivo .rar)</li>
         <li><span>Plataforma</span> Windows 10/11 · 64 bits</li>
         <li><span>Precio</span> Gratis</li>
       </ul>
-      <a id="btnDescargar" class="btn btn-grande" href="https://github.com/FusionXp/Backrooms/releases/download/v0.4/Backrooms_Beta_0.4.rar" rel="noopener">
-        <span class="btn-texto">Descargar Backrooms_Beta_0.4.rar</span>
+      <a id="download-link" class="btn btn-large" href="https://github.com/FusionXp/Backrooms/releases/download/v0.4/Backrooms_Beta_0.4.rar" rel="noopener noreferrer">
+        <span class="btn-label">Descargar Backrooms_Beta_0.4.rar</span>
       </a>
-      <p class="pequeno">El archivo se descarga desde la página oficial de lanzamientos del estudio en GitHub.</p>
+      <p class="small">El archivo se descarga desde la página oficial de lanzamientos del estudio en GitHub.</p>
     </div>
 
-    <div class="aviso revelar" role="note">
+    <div class="notice reveal" role="note">
       <h3>⚠ Windows te mostrará una advertencia</h3>
       <p>Al abrir el juego, Windows puede mostrar una pantalla azul que dice <strong>“Windows protegió su PC”</strong>. Pasa con casi todos los juegos indie nuevos porque todavía no tenemos una firma digital pagada. El juego no tiene virus.</p>
       <ol>
@@ -216,8 +243,8 @@
     </div>
   </div>
 
-  <div class="requisitos">
-    <div class="revelar">
+  <div class="requirements">
+    <div class="reveal">
       <h3>Requisitos mínimos</h3>
       <ul>
         <li>Windows 10 de 64 bits</li>
@@ -227,7 +254,7 @@
         <li>700 MB libres</li>
       </ul>
     </div>
-    <div class="revelar">
+    <div class="reveal">
       <h3>Recomendados</h3>
       <ul>
         <li>Windows 11 de 64 bits</li>
@@ -239,21 +266,21 @@
     </div>
   </div>
 
-  <div class="integridad revelar">
+  <div class="integrity reveal">
     <h3>Verificar que el archivo es el oficial</h3>
     <p>Esta es la huella digital SHA-256 del archivo oficial. Si el archivo cambia aunque sea un poco, la huella cambia por completo.</p>
     <div class="hash">
-      <code id="textoHash">c3dc6737491a687c1033e8edcc76b752c9277d2e2c01ed95e55e0d132ee2c922</code>
-      <button id="btnCopiarHash" class="btn-chico" type="button">Copiar</button>
+      <code id="hash-text">c3dc6737491a687c1033e8edcc76b752c9277d2e2c01ed95e55e0d132ee2c922</code>
+      <button id="copy-hash" class="btn-small" type="button">Copiar</button>
     </div>
-    <p class="pequeno">Para comprobarla, abre PowerShell en la carpeta donde descargaste el archivo y escribe: <code>Get-FileHash .\Backrooms_Beta_0.4.rar</code>. El resultado debe ser igual a la huella de arriba.</p>
+    <p class="small">Para comprobarla, abre PowerShell en la carpeta donde descargaste el archivo y escribe: <code>Get-FileHash .\Backrooms_Beta_0.4.rar</code>. El resultado debe ser igual a la huella de arriba.</p>
   </div>
 
-  <div class="notas">
-    <h3 class="revelar">Novedades</h3>
-    <div class="linea-tiempo">
-      <article class="version revelar">
-        <p class="version-numero">Beta 0.4 <span>28/11/2026</span></p>
+  <div class="changelog">
+    <h3 class="reveal">Novedades</h3>
+    <div class="timeline">
+      <article class="release reveal">
+        <p class="release-title">Beta 0.4 <span>28/11/2026</span></p>
         <ul>
           <li>Nuevo <strong>Nivel 3: Luces Apagadas</strong>, un laberinto de concreto en oscuridad total.</li>
           <li>Nuevas criaturas: <strong>los Imitadores</strong>. Solo se ven con visión nocturna, se congelan mientras los miras y hablan con tu voz.</li>
@@ -266,8 +293,8 @@
           <li><strong>Importante:</strong> al instalar la 0.4 tu progreso se reinicia y empiezas desde el Nivel 0.</li>
         </ul>
       </article>
-      <details class="version revelar">
-        <summary class="version-numero">Beta 0.3 <span>28/11/2026</span></summary>
+      <details class="release reveal">
+        <summary class="release-title">Beta 0.3 <span>28/11/2026</span></summary>
         <ul>
           <li>Nuevo <strong>Nivel 2: Las Piscinas</strong>, con natación, buceo y aire limitado.</li>
           <li>Nueva criatura: <strong>el Ahogado</strong>, que te escucha bajo el agua y te arrastra.</li>
@@ -282,8 +309,8 @@
           <li>Al instalar la 0.3 el progreso se reiniciaba desde el Nivel 0.</li>
         </ul>
       </details>
-      <details class="version revelar">
-        <summary class="version-numero">Beta 0.2 <span>27/11/2026</span></summary>
+      <details class="release reveal">
+        <summary class="release-title">Beta 0.2 <span>27/11/2026</span></summary>
         <ul>
           <li>Nuevo nivel: la Zona Habitable, con un enemigo que caza por la luz y el ruido.</li>
           <li>Cinemática de huida entre niveles.</li>
@@ -292,8 +319,8 @@
           <li>Escenarios mucho más decorados y selector de niveles.</li>
         </ul>
       </details>
-      <details class="version revelar">
-        <summary class="version-numero">Beta 0.1</summary>
+      <details class="release reveal">
+        <summary class="release-title">Beta 0.1</summary>
         <ul>
           <li>Primer nivel: laberinto generado al azar con 3 cajas de luz y una salida.</li>
           <li>Criatura con apariciones, persecución y animaciones.</li>
@@ -305,22 +332,22 @@
   </div>
 </section>
 
-<section id="creditos" class="seccion creditos">
-  <h2 class="revelar">Créditos</h2>
-  <div class="creditos-lista revelar">
+<section id="credits" class="section credits">
+  <h2 class="reveal">Créditos</h2>
+  <div class="credits-list reveal">
     <p><strong>Creado por</strong><br>Joel Serrano · Anthony Lozada</p>
     <p><strong>Estudio</strong><br>Bigotes Group</p>
   </div>
-  <p class="pequeno revelar">Motor: Godot Engine · Texturas: ambientCG (CC0) · Modelos y animaciones: Mixamo · Modelo de la mano: Godot XR Tools (licencia MIT) · Efectos de sonido: Pixabay y Mixkit</p>
+  <p class="small reveal">Motor: Godot Engine · Texturas: ambientCG (CC0) · Modelos y animaciones: Mixamo · Modelo de la mano: Godot XR Tools (licencia MIT) · Efectos de sonido: Pixabay y Mixkit</p>
 </section>
 
-<section id="privacidad" class="seccion legal">
+<section id="privacy" class="section legal">
   <h2>Política de privacidad</h2>
   <p>Esta página no usa cookies, no tiene formularios, no guarda datos personales y no usa herramientas de seguimiento ni publicidad. Solo recordamos en tu propio navegador si elegiste reducir las animaciones.</p>
   <p>La página está alojada en GitHub Pages y el juego se descarga desde GitHub. GitHub puede registrar datos técnicos de la conexión (como tu dirección IP) según su propia política de privacidad. El juego no se conecta a internet ni envía datos.</p>
 </section>
 
-<section id="terminos" class="seccion legal">
+<section id="terms" class="section legal">
   <h2>Términos de uso</h2>
   <p>BACKROOMS es gratis para jugar. No está permitido vender el juego, modificarlo ni volver a publicarlo como si fuera propio. Puedes compartir el enlace de esta página.</p>
   <p>Es una versión beta: puede tener errores. Se entrega tal cual, sin garantías. Contiene escenas de terror y sustos; no se recomienda para personas sensibles a este tipo de contenido.</p>
@@ -328,31 +355,31 @@
 
 </main>
 
-<footer class="pie">
-  <img src="img/logo.png" alt="Logo de Bigotes Group" width="120" height="75" class="logo-pie">
-  <p>© 2026 Bigotes Group. All rights reserved.</p>
-  <p>BACKROOMS is developed and published by Bigotes Group.</p>
+<footer class="site-footer">
+  <img src="img/logo.png" alt="Logo de Bigotes Group" width="120" height="75" class="footer-logo">
+  <p>© 2026 Bigotes Group. Todos los derechos reservados.</p>
+  <p>BACKROOMS es desarrollado y publicado por Bigotes Group.</p>
   <nav aria-label="Enlaces legales">
-    <a href="#privacidad">Privacidad</a>
-    <a href="#terminos">Términos</a>
-    <a href="#creditos">Créditos</a>
+    <a href="#privacy">Privacidad</a>
+    <a href="#terms">Términos</a>
+    <a href="#credits">Créditos</a>
   </nav>
 </footer>
 
-<a href="#inicio" id="btnArriba" class="btn-arriba" aria-label="Volver arriba">↑</a>
+<a href="#home" id="back-to-top" class="back-to-top" aria-label="Volver arriba">↑</a>
 
-<div id="visor" class="visor oculto" role="dialog" aria-modal="true" aria-label="Captura ampliada">
-  <button id="btnCerrarVisor" class="visor-cerrar" type="button" aria-label="Cerrar">✕</button>
-  <button id="btnAnterior" class="visor-flecha izquierda" type="button" aria-label="Anterior">‹</button>
-  <figure class="visor-figura">
-    <img id="imagenVisor" src="data:," alt="">
-    <figcaption id="textoVisor"></figcaption>
+<dialog id="viewer" class="viewer" aria-label="Captura ampliada">
+  <button id="viewer-close" class="viewer-close" type="button" aria-label="Cerrar">✕</button>
+  <button id="viewer-prev" class="viewer-arrow viewer-prev" type="button" aria-label="Anterior">‹</button>
+  <figure class="viewer-figure">
+    <img id="viewer-image" alt="">
+    <figcaption id="viewer-caption"></figcaption>
   </figure>
-  <button id="btnSiguiente" class="visor-flecha derecha" type="button" aria-label="Siguiente">›</button>
-</div>
+  <button id="viewer-next" class="viewer-arrow viewer-next" type="button" aria-label="Siguiente">›</button>
+</dialog>
 
-<div id="mensaje" class="mensaje oculto" role="status"></div>
+<div id="toast" class="toast is-hidden" role="status"></div>
 
-<script src="app.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

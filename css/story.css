@@ -1,0 +1,14 @@
+/* Story */
+
+.story { max-width: 760px; }
+.story p { font-size: 1.1rem; color: #c9c1b1; }
+.clock { font-family: var(--font-display); color: var(--red-text); font-size: 2rem !important; margin: 0; min-height: 3rem; }
+.clock.is-typing::after { content: "▌"; animation: caret 0.6s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.jolt.is-visible { animation: shake 0.5s 0.6s; color: #efe3c2 !important; font-family: var(--font-display); font-size: 1.5rem !important; }
+@keyframes shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}

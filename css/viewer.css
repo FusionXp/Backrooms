@@ -1,0 +1,31 @@
+/* Image viewer and toast */
+
+.viewer {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 20px; border: 0;
+  background: transparent; color: var(--text);
+}
+.viewer[open] { display: flex; align-items: center; justify-content: center; animation: fade-in 0.3s ease; }
+.viewer::backdrop { background: rgba(0, 0, 0, 0.94); backdrop-filter: blur(4px); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.viewer-figure { margin: 0; text-align: center; }
+.viewer-figure img { max-width: 90vw; max-height: 80vh; border: 1px solid #333; border-radius: 4px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9); }
+.viewer-figure figcaption { margin-top: 12px; color: #cfc6b5; font-size: 0.95rem; }
+.viewer-close, .viewer-arrow {
+  position: absolute; background: rgba(20, 18, 16, 0.8); color: #eee; border: 1px solid #444; border-radius: 50%;
+  cursor: pointer; font-size: 1.6rem; width: 50px; height: 50px; transition: background 0.2s, transform 0.2s;
+}
+.viewer-close:hover, .viewer-arrow:hover { background: var(--red); }
+.viewer-close { top: 16px; right: 16px; }
+.viewer-arrow { top: 50%; transform: translateY(-50%); }
+.viewer-arrow:hover { transform: translateY(-50%) scale(1.1); }
+.viewer-prev { left: 16px; }
+.viewer-next { right: 16px; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #1f1b17; border: 1px solid #3a342c; border-left: 3px solid var(--red-light);
+  padding: 12px 20px; border-radius: 4px; z-index: 70;
+  animation: toast-in 0.35s ease;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
