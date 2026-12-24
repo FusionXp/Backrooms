@@ -5,7 +5,7 @@ export default [
   { ignores: ["node_modules/**", "shots/**"] },
   js.configs.recommended,
   {
-    files: ["js/**/*.js"],
+    files: ["app/**/*.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.browser } },
     rules: {
       // Text must never be turned into HTML. Build elements with h() or textContent.
@@ -13,11 +13,11 @@ export default [
         "error",
         {
           selector: "AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]",
-          message: "Do not assign HTML strings. Use textContent or the h() helper from js/ui/dom.js.",
+          message: "Do not assign HTML strings. Use textContent or the h() helper from ui/dom.js.",
         },
         {
           selector: "CallExpression[callee.property.name='insertAdjacentHTML'], CallExpression[callee.object.name='document'][callee.property.name='write']",
-          message: "Do not write HTML strings. Use textContent or the h() helper from js/ui/dom.js.",
+          message: "Do not write HTML strings. Use textContent or the h() helper from ui/dom.js.",
         },
       ],
       eqeqeq: "error",

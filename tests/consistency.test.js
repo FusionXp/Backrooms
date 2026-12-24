@@ -4,14 +4,17 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FALL, RELEASE, SITE } from "../js/config.js";
-import { ROWS } from "../js/data/keyboard.js";
-import { SECTION_IDS } from "../js/lib/routes.js";
-import { SCREENSHOTS } from "../js/data/screenshots.js";
-import { formatDate } from "../js/lib/format.js";
+import { ASSETS_VERSION, FALL, RELEASE, SITE } from "../app/0.5.0/js/config.js";
+import { ROWS } from "../app/0.5.0/js/data/keyboard.js";
+import { SECTION_IDS } from "../app/0.5.0/js/lib/routes.js";
+import { SCREENSHOTS } from "../app/0.5.0/js/data/screenshots.js";
+import { formatDate } from "../app/0.5.0/js/lib/format.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
+const APP = join("app", ASSETS_VERSION);
+const CSS = join(APP, "css");
+const JS = join(APP, "js");
 const html = read("index.html");
 const readme = read("README.md");
 const downloadLink = RELEASE.isUploaded ? RELEASE.url : RELEASE.releasesPage;
@@ -27,7 +30,7 @@ const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => mat
 
 test("every element id used by the JavaScript exists in index.html", () => {
   const missing = [];
-  for (const file of listFiles("js").filter((path) => path.endsWith(".js"))) {
+  for (const file of listFiles(JS).filter((path) => path.endsWith(".js"))) {
     for (const match of read(file).matchAll(/byId\("([^"]+)"\)/g)) {
       if (!htmlIds.has(match[1])) missing.push(`${file}: #${match[1]}`);
     }
@@ -102,8 +105,8 @@ test("every local file referenced by the HTML and CSS exists", () => {
   for (const file of ["index.html", "404.html"]) {
     for (const match of read(file).matchAll(/(?:src|href|poster)="([^"]+)"/g)) check("", match[1]);
   }
-  for (const file of listFiles("css")) {
-    for (const match of read(file).matchAll(/url\("?([^")]+)"?\)/g)) check("css", match[1]);
+  for (const file of listFiles(CSS)) {
+    for (const match of read(file).matchAll(/url\("?([^")]+)"?\)/g)) check(CSS, match[1]);
   }
   assert.deepEqual(missing, []);
 });
@@ -146,7 +149,7 @@ test("every link that opens another site is safe", () => {
 
 test("the JavaScript never writes HTML strings", () => {
   const bad = [];
-  for (const file of listFiles("js").filter((path) => path.endsWith(".js"))) {
+  for (const file of listFiles(JS).filter((path) => path.endsWith(".js"))) {
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(read(file))) bad.push(file);
   }
   assert.deepEqual(bad, []);
@@ -194,7 +197,7 @@ test("the adult warning is on the page and no old claim is left", () => {
 });
 
 test("the site stays light", () => {
-  const files = ["css", "fonts", "img", "js", "media"].flatMap(listFiles);
+  const files = ["app", "fonts", "img", "media"].flatMap(listFiles);
   for (const file of files) assert.ok(statSync(join(root, file)).size < 20 * 1024 * 1024, file);
   for (const shot of SCREENSHOTS) assert.ok(statSync(join(root, shot.file)).size < 300 * 1024, shot.file);
   const fall = listFiles("img/fall");
@@ -204,11 +207,11 @@ test("the site stays light", () => {
 });
 
 test("every local file named in the page or in the styles exists", () => {
-  const used = [...html.matchAll(/(?:src|href|poster)="((?:img|css|js|media|fonts)\/[^"]+)"/g)].map((match) => match[1]);
-  const cssFiles = listFiles("css");
+  const used = [...html.matchAll(/(?:src|href|poster)="((?:img|app|media|fonts)\/[^"]+)"/g)].map((match) => match[1]);
+  const cssFiles = listFiles(CSS);
   for (const file of cssFiles) {
-    for (const match of read(file).matchAll(/url\("\.\.\/([^"]+)"\)/g)) used.push(match[1]);
-    if (file !== join("css", "motion.css")) assert.ok(html.includes(file.replaceAll("\\", "/")), `${file} is not linked`);
+    for (const match of read(file).matchAll(/url\("\.\.\/\.\.\/\.\.\/([^"]+)"\)/g)) used.push(match[1]);
+    if (file !== join(CSS, "motion.css")) assert.ok(html.includes(file.replaceAll("\\", "/")), `${file} is not linked`);
   }
   assert.ok(used.length > 40);
   assert.deepEqual(used.filter((file) => !existsSync(join(root, file))), []);
@@ -221,6 +224,17 @@ test("every key drawn on the keyboard has an explanation", () => {
 });
 
 test("nothing private is published", () => {
-  const text = [html, readme, read("404.html"), ...listFiles("js").map(read)].join("\n");
+  const text = [html, readme, read("404.html"), ...listFiles(JS).map(read)].join("\n");
   for (const pattern of [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, /C:\\Users/i, /\+593/]) assert.ok(!pattern.test(text), String(pattern));
+});
+
+// Browsers keep CSS and JavaScript for a while. If a new page loaded old files with the
+// same names it would look broken, so the files of each version live in their own folder.
+test("the page only loads CSS and JavaScript of the current assets version", () => {
+  assert.deepEqual(readdirSync(join(root, "app")), [ASSETS_VERSION]);
+  for (const file of ["index.html", "404.html"]) {
+    const used = [...read(file).matchAll(/(?:src|href)="([^"]+\.(?:css|js))"/g)].map((match) => match[1]);
+    assert.ok(used.length > 0);
+    assert.deepEqual(used.filter((path) => !path.startsWith(`app/${ASSETS_VERSION}/`)), [], file);
+  }
 });

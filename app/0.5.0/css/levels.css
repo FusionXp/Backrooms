@@ -16,7 +16,7 @@
 .level-info {
   position: absolute; inset: auto 0 0; z-index: 2; pointer-events: none;
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: end; gap: 18px clamp(24px, 5vw, 90px);
-  max-width: 1700px; margin-inline: auto; padding: 0 calc(var(--gutter) + 30px) clamp(26px, 5.5vh, 60px) var(--gutter);
+  padding: 0 calc(var(--gutter) + 30px) clamp(26px, 5.5vh, 60px) var(--gutter);
 }
 .level-info button { pointer-events: auto; }
 .level-info h3 { font-size: clamp(3.9rem, 11.2vw, 12.5rem); line-height: 0.8; letter-spacing: -0.018em; color: #fff; }

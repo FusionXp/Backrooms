@@ -2,6 +2,10 @@
 // When a new version comes out, change it here, then in index.html and README.md.
 // `npm test` fails if any of them disagree.
 
+// Folder of the CSS and JavaScript: app/<ASSETS_VERSION>/. Every time one of those files changes,
+// rename the folder and this value, so nobody gets a new page with old styles from the cache.
+export const ASSETS_VERSION = "0.5.0";
+
 export const SITE = Object.freeze({
   name: "BACKROOMS",
   studio: "Bigotes Group",

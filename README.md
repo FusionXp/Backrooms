@@ -126,7 +126,7 @@ A static page: plain HTML, CSS and JavaScript (ES modules). No framework, no bui
 
 - **The fall:** scrolling plays the opening scene of the game frame by frame on a canvas (110 pictures, about 2 MB, loaded only when you get close).
 - **Four levels, one per screen.** Each one stays for a moment and the next one covers it, like falling a floor. Every level has its own light, looping footage of the game and several places to visit.
-- **Level 3 is playable:** the pointer, the finger or the arrow keys move a camera with night vision. The Imitator freezes while you look at it and gets closer when you do not. The rules are plain functions in `js/lib/night.js`, with tests.
+- **Level 3 is playable:** the pointer, the finger or the arrow keys move a camera with night vision. The Imitator freezes while you look at it and gets closer when you do not. The rules are plain functions in `lib/night.js`, with tests.
 - Ambient music of each level, composed for the game. Off by default and not downloaded until the visitor turns it on.
 - The four creatures with how they hunt and how to survive them.
 - Trailer in a dialog: nothing downloads or sounds before pressing play.
@@ -141,28 +141,33 @@ A static page: plain HTML, CSS and JavaScript (ES modules). No framework, no bui
 ```
 index.html            the page (Spanish text, English code)
 404.html              page for unknown addresses
-css/                  one file per topic (tokens, base, hero, fall, levels, night, creatures...)
 fonts/                Special Elite, Barlow and Barlow Condensed, self-hosted (no Google Fonts)
 img/                  screenshots, portraits and posters (WebP)
 img/fall/             the 110 frames of the opening scene
 media/                trailer and silent loops (H.264), ambient music (MP3)
-js/
-  config.js           release data (version, date, size, link, SHA-256), site url, timings
-  app.js              starts everything
-  data/               screenshots and keyboard layout
-  lib/                pure functions (routes, fall, night, gallery, date format)
-  services/           preferences saved in the browser
-  ui/                 one module per behavior
+app/0.5.0/            CSS and JavaScript of this version (see "Changing CSS or JavaScript")
+  css/                one file per topic (tokens, base, hero, fall, levels, night, creatures...)
+  js/
+    config.js         release data (version, date, size, link, SHA-256), site url, timings
+    app.js            starts everything
+    data/             screenshots and keyboard layout
+    lib/              pure functions (routes, fall, night, gallery, date format)
+    services/         preferences saved in the browser
+    ui/               one module per behavior
 tests/                node:test checks
 ```
 
 ### Publishing a new version
 
 1. Create the GitHub release and upload the `.zip`.
-2. Edit **`js/config.js`**: `version`, `date`, `sizeMb`, `fileName`, `url`, `sha256`.
+2. Edit **`app/<version>/js/config.js`**: `version`, `date`, `sizeMb`, `fileName`, `url`, `sha256`.
 3. Update the same values in `index.html` (cover note, download section, history) and in this README.
-4. Add the new screenshots to `js/data/screenshots.js` and `img/`, and the videos to `media/`.
+4. Add the new screenshots to `data/screenshots.js` and `img/`, and the videos to `media/`.
 5. Run `npm test`. It fails if the page, the README and `config.js` disagree, or if a link or image is broken.
+
+### Changing CSS or JavaScript
+
+Browsers keep these files in their cache. To make sure nobody gets the new page with old styles, rename the folder (`app/0.5.0` to `app/0.5.1`), update `ASSETS_VERSION` in `config.js` and replace the paths in `index.html`, `404.html` and `tests/`. `npm test` fails if any of them disagree.
 
 ### Security
 

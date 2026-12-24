@@ -4,7 +4,7 @@
 .creatures-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(24px, 5vw, 90px); margin-bottom: clamp(32px, 5vw, 72px); }
 .creatures-head p { margin: 0 0 0.5em; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.4; }
 
-.creature-row { display: flex; gap: 4px; height: min(86vh, 860px); }
+.creature-row { display: flex; gap: 4px; height: min(86vh, 70rem); }
 .creature { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: #000; transition: flex-grow 0.6s var(--ease); }
 .creature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.5s; }
 .creature-shadow > img { object-position: 47% 50%; }

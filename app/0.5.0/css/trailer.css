@@ -7,7 +7,7 @@
 .trailer-open img { width: 100%; min-height: 62vh; object-fit: cover; transition: transform 0.9s var(--ease); }
 .trailer-open:hover img { transform: scale(1.025); }
 .trailer-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000, rgb(0 0 0 / 0.1) 55%); }
-.trailer-label { position: absolute; inset: auto 0 clamp(28px, 5vw, 72px); z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px clamp(18px, 2.6vw, 40px); max-width: 1560px; margin-inline: auto; padding-inline: var(--gutter); }
+.trailer-label { position: absolute; inset: auto 0 clamp(28px, 5vw, 72px); z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px clamp(18px, 2.6vw, 40px); max-width: 112rem; margin-inline: auto; padding-inline: var(--gutter); }
 .trailer-label svg { grid-row: span 2; width: clamp(70px, 9.5vw, 150px); fill: var(--lobby); transition: transform 0.4s var(--ease); }
 .trailer-open:hover svg { transform: scale(1.08); }
 .trailer-title { font-family: var(--font-head); font-weight: 700; font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.86; letter-spacing: -0.012em; }

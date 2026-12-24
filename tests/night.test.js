@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NIGHT, advanceHunt, batteryBars, formatClock, lensPosition, lensRadius, newHunt } from "../js/lib/night.js";
+import { NIGHT, advanceHunt, batteryBars, formatClock, lensPosition, lensRadius, newHunt } from "../app/0.5.0/js/lib/night.js";
 
 function run(hunt, seconds, isSeen) {
   const events = [];

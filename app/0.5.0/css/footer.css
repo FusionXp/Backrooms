@@ -14,6 +14,6 @@
 @media (max-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* 404 page */
-.not-found { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding: var(--gutter); background: #000 url("../img/fall-floor.webp") 60% 50% / cover no-repeat; }
+.not-found { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding: var(--gutter); background: #000 url("../../../img/fall-floor.webp") 60% 50% / cover no-repeat; }
 .not-found h1 { font-size: clamp(3.6rem, 12vw, 12rem); line-height: 0.82; color: #fff; text-shadow: 0 0 60px #000; }
 .not-found p { margin: 0; font-size: 1.35rem; color: #fff; text-shadow: 0 0 14px #000, 0 0 4px #000; }

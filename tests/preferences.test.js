@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadMotionChoice, saveMotionChoice, resolveMotion } from "../js/services/preferences.js";
-import { STORAGE_KEYS } from "../js/config.js";
+import { loadMotionChoice, saveMotionChoice, resolveMotion } from "../app/0.5.0/js/services/preferences.js";
+import { STORAGE_KEYS } from "../app/0.5.0/js/config.js";
 
 function fakeStorage(initial = {}) {
   const data = { ...initial };
