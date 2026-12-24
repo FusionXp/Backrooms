@@ -13,14 +13,16 @@ function selectText(element) {
 export function initDownload() {
   const link = byId("download-link");
   const label = link.querySelector(".btn-label");
+  const restingLabel = label.textContent;
   let timer = 0;
 
   link.addEventListener("click", () => {
+    if (!RELEASE.isUploaded) return;
     label.textContent = "La descarga está empezando";
     showToast("Gracias por jugar BACKROOMS. No mires atrás.");
     clearTimeout(timer);
     timer = setTimeout(() => {
-      label.textContent = `Descargar la Beta ${RELEASE.version}`;
+      label.textContent = restingLabel;
     }, TIMING.downloadFeedbackMs);
   });
 

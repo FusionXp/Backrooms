@@ -14,6 +14,9 @@ export const RELEASE = Object.freeze({
   sizeMb: 541,
   fileName: "Backrooms_Beta_0.5.zip",
   url: "https://github.com/FusionXp/Backrooms/releases/download/v0.5/Backrooms_Beta_0.5.zip",
+  // Set to true once the file is in the GitHub release. Until then the buttons open the releases page.
+  isUploaded: false,
+  releasesPage: "https://github.com/FusionXp/Backrooms/releases",
   sha256: "5e0c85bd7a598686026918b596b092df4ac5ae46f52c9b4fe4bcf157aa96f50d",
 });
 

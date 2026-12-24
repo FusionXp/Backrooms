@@ -14,6 +14,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
 const html = read("index.html");
 const readme = read("README.md");
+const downloadLink = RELEASE.isUploaded ? RELEASE.url : RELEASE.releasesPage;
 
 function listFiles(dir) {
   return readdirSync(join(root, dir)).flatMap((name) => {
@@ -49,9 +50,10 @@ test("every internal link points to a section that exists", () => {
 });
 
 test("the download data in index.html matches config.js", () => {
-  assert.ok(html.includes(`href="${RELEASE.url}"`), "download link");
+  assert.ok(html.includes(`href="${downloadLink}"`), "download link");
   assert.ok(html.includes(`>${RELEASE.sha256}</code>`), "SHA-256 text");
-  assert.ok(html.includes(`<span class="btn-label">Descargar la Beta ${RELEASE.version}</span>`), "button label");
+  const label = RELEASE.isUploaded ? `Descargar la Beta ${RELEASE.version}` : "Ver las descargas";
+  assert.ok(html.includes(`<span class="btn-label">${label}</span>`), "button label");
   assert.ok(html.includes(`Get-FileHash .\\${RELEASE.fileName}`), "PowerShell command");
   assert.ok(html.includes(`${RELEASE.fileName}, ${RELEASE.sizeMb} MB`), "file and size");
   assert.ok(html.includes(`Actualizado el ${formatDate(RELEASE.date)}`), "date");
@@ -65,7 +67,7 @@ test("the release url ends with the file name and the version tag", () => {
 });
 
 test("the README matches config.js", () => {
-  assert.ok(readme.includes(RELEASE.url), "download link");
+  assert.ok(readme.includes(downloadLink), "download link");
   assert.ok(readme.includes(RELEASE.sha256), "SHA-256");
   assert.ok(readme.includes(`Get-FileHash ${RELEASE.fileName}`), "PowerShell command");
   assert.ok(readme.includes(`${RELEASE.sizeMb} MB`), "size");
