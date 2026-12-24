@@ -8,7 +8,7 @@
 
 <br>
 
-<a href="https://github.com/FusionXp/Backrooms/releases"><img src="https://img.shields.io/badge/Download-Beta_0.5-F2E6A6?style=for-the-badge&labelColor=0B0B14" alt="Download Beta 0.5"></a>
+<a href="https://github.com/FusionXp/Backrooms/releases/download/v0.5/Backrooms_Beta_0.5.zip"><img src="https://img.shields.io/badge/Download-Beta_0.5-F2E6A6?style=for-the-badge&labelColor=0B0B14" alt="Download Beta 0.5"></a>
 <a href="https://fusionxp.github.io/Backrooms/"><img src="https://img.shields.io/badge/Official-website-00F0FF?style=for-the-badge&labelColor=0B0B14" alt="Official website"></a>
 <img src="https://img.shields.io/badge/Price-Free-FF2E63?style=for-the-badge&labelColor=0B0B14" alt="Free">
 
@@ -79,7 +79,7 @@ Price:      Free
 
 ## How to play
 
-1. Download **[Backrooms_Beta_0.5.zip](https://github.com/FusionXp/Backrooms/releases)** (541 MB).
+1. Download **[Backrooms_Beta_0.5.zip](https://github.com/FusionXp/Backrooms/releases/download/v0.5/Backrooms_Beta_0.5.zip)** (541 MB).
 2. Extract the `.zip` file (right click, "Extract all").
 3. Open `Backrooms.exe`.
 4. If the blue "Windows protected your PC" screen appears, click "More info" and then "Run anyway". It shows up for most new indie games that are not signed with a paid certificate.
