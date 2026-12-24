@@ -1,0 +1,8 @@
+/* The opening scene plays by itself, with the text below */
+
+.story { padding-top: calc(var(--gap) * 1.1); }
+.story-frame { aspect-ratio: 12 / 5; margin-bottom: clamp(48px, 6vw, 104px); }
+.story-text { font-size: clamp(1.15rem, 1.4vw, 1.4rem); }
+.story-text > :last-child { margin-bottom: 0; }
+.story-text p:nth-child(2) { font-family: var(--font-title); font-size: 1.35em; color: #fff; }
+@media (max-width: 700px) { .story-frame { aspect-ratio: 4 / 3; } }

@@ -25,22 +25,22 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/special-elite-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app/0.5.1/css/fonts.css">
-<link rel="stylesheet" href="app/0.5.1/css/tokens.css">
-<link rel="stylesheet" href="app/0.5.1/css/base.css">
-<link rel="stylesheet" href="app/0.5.1/css/header.css">
-<link rel="stylesheet" href="app/0.5.1/css/hero.css">
-<link rel="stylesheet" href="app/0.5.1/css/fall.css">
-<link rel="stylesheet" href="app/0.5.1/css/levels.css">
-<link rel="stylesheet" href="app/0.5.1/css/night.css">
-<link rel="stylesheet" href="app/0.5.1/css/creatures.css">
-<link rel="stylesheet" href="app/0.5.1/css/trailer.css">
-<link rel="stylesheet" href="app/0.5.1/css/controls.css">
-<link rel="stylesheet" href="app/0.5.1/css/news.css">
-<link rel="stylesheet" href="app/0.5.1/css/download.css">
-<link rel="stylesheet" href="app/0.5.1/css/footer.css">
-<link rel="stylesheet" href="app/0.5.1/css/dialogs.css">
-<link rel="stylesheet" href="app/0.5.1/css/motion.css">
+<link rel="stylesheet" href="app/0.5.2/css/fonts.css">
+<link rel="stylesheet" href="app/0.5.2/css/tokens.css">
+<link rel="stylesheet" href="app/0.5.2/css/base.css">
+<link rel="stylesheet" href="app/0.5.2/css/header.css">
+<link rel="stylesheet" href="app/0.5.2/css/hero.css">
+<link rel="stylesheet" href="app/0.5.2/css/story.css">
+<link rel="stylesheet" href="app/0.5.2/css/levels.css">
+<link rel="stylesheet" href="app/0.5.2/css/night.css">
+<link rel="stylesheet" href="app/0.5.2/css/creatures.css">
+<link rel="stylesheet" href="app/0.5.2/css/trailer.css">
+<link rel="stylesheet" href="app/0.5.2/css/controls.css">
+<link rel="stylesheet" href="app/0.5.2/css/news.css">
+<link rel="stylesheet" href="app/0.5.2/css/download.css">
+<link rel="stylesheet" href="app/0.5.2/css/footer.css">
+<link rel="stylesheet" href="app/0.5.2/css/dialogs.css">
+<link rel="stylesheet" href="app/0.5.2/css/motion.css">
 </head>
 <body>
 
@@ -62,13 +62,6 @@
   </div>
 </header>
 
-<nav id="descent" class="descent" aria-label="Bajar por los niveles">
-  <a href="#level-0" aria-label="Nivel 0, El Lobby">0</a>
-  <a href="#level-1" aria-label="Nivel 1, Zona Habitable">1</a>
-  <a href="#level-2" aria-label="Nivel 2, Las Piscinas">2</a>
-  <a href="#level-3" aria-label="Nivel 3, Luces Apagadas">3</a>
-</nav>
-
 <main id="main">
 
 <section id="home" class="hero">
@@ -86,39 +79,36 @@
   </div>
 </section>
 
-<section id="story" class="fall" aria-labelledby="story-title">
-  <h2 id="story-title" class="visually-hidden">Cómo caes en los Backrooms</h2>
-  <div class="fall-stage">
-    <canvas id="fall-canvas" class="fall-canvas" width="1440" height="600" aria-hidden="true"></canvas>
-    <div class="fall-stills">
-      <img src="img/fall/013.webp" alt="Un reloj de escritorio marca las 03:17 en una oficina a oscuras" width="1440" height="600" loading="lazy" decoding="async">
-      <img src="img/fall/030.webp" alt="Un hombre cansado se apoya en la pared de la oficina" width="1440" height="600" loading="lazy" decoding="async">
-      <img src="img/fall/062.webp" alt="La pared se abre y el hombre cae hacia un pasillo amarillo" width="1440" height="600" loading="lazy" decoding="async">
+<section id="story" class="wrap section story" aria-labelledby="story-title">
+  <div class="frame story-frame">
+    <video class="cover" data-loop muted loop playsinline preload="none" poster="img/story.webp" aria-label="Un hombre se apoya en la pared de su oficina a las 03:17, la pared se abre y cae hacia un pasillo amarillo" tabindex="-1"><source src="media/story.mp4" type="video/mp4"></video>
+  </div>
+  <div class="split">
+    <h2 id="story-title">La pared no estaba ahí</h2>
+    <div class="story-text">
+      <p>03:17 a.m. La oficina estaba vacía y solo quedaba el zumbido de una lámpara. Te apoyaste en la pared para cerrar los ojos un segundo.</p>
+      <p>La pared cedió. Caíste.</p>
+      <p>Ahora hay pasillos amarillos hasta donde alcanza la vista, y cada salida lleva más abajo.</p>
     </div>
-    <div class="fall-text">
-        <p class="fall-line" data-from="0" data-to="11">La oficina estaba vacía.</p>
-        <p class="fall-line" data-from="12" data-to="21">03:17 a.m. Solo quedaba el zumbido de una lámpara.</p>
-        <p class="fall-line" data-from="23" data-to="34">Te apoyaste en la pared para cerrar los ojos un segundo.</p>
-        <p class="fall-line" data-from="37" data-to="52">La pared cedió.</p>
-        <p class="fall-line" data-from="60" data-to="82">Caíste.</p>
-        <p class="fall-line" data-from="87" data-to="110">Cada salida lleva más abajo.</p>
-    </div>
-    <a class="fall-skip" href="#level-0">Saltar la escena</a>
   </div>
 </section>
 
-<section id="levels" class="levels" aria-labelledby="levels-title">
-  <h2 id="levels-title" class="visually-hidden">Los cuatro niveles</h2>
+<section id="levels" class="wrap section levels" aria-labelledby="levels-title">
+  <div class="split section-head">
+    <h2 id="levels-title">Cuatro niveles hacia abajo</h2>
+    <p>Los pasillos se arman de nuevo en cada partida. Lo que vive en cada nivel, no.</p>
+  </div>
 
   <section id="level-0" class="level level-0" aria-labelledby="level-0-name">
-    <div class="level-stage">
+    <div class="frame level-frame">
       <div class="views">
           <video class="view is-on" data-loop muted loop playsinline preload="none" poster="img/level0-loop.webp" aria-label="Un pasillo de papel tapiz amarillo recorrido con linterna" tabindex="-1"><source src="media/level0.mp4" type="video/mp4"></video>
           <img class="view view-still" src="img/level0-waiting.webp" alt="Filas de sillas naranjas en una sala amarilla sin nadie" width="1920" height="1080" loading="lazy" decoding="async">
           <img class="view view-still" src="img/level0-columns.webp" alt="Columnas amarillas que se pierden en la oscuridad" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
-      <div class="level-info">
-        <h3 id="level-0-name"><span class="level-number">Nivel 0</span> El Lobby</h3>
+    </div>
+    <div class="split level-info">
+      <h3 id="level-0-name"><span class="level-number">Nivel 0</span> El Lobby</h3>
         <div class="level-side">
           <p>Pasillos amarillos y alfombra húmeda. Enciende tres cajas de luz para abrir la salida.</p>
           <div class="places" role="group" aria-label="Lugares del Nivel 0">
@@ -128,19 +118,19 @@
             <button type="button" class="zoom" aria-label="Ampliar la captura del Nivel 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <section id="level-1" class="level level-1" aria-labelledby="level-1-name">
-    <div class="level-stage">
+    <div class="frame level-frame">
       <div class="views">
           <video class="view is-on" data-loop muted loop playsinline preload="none" poster="img/level1-loop.webp" aria-label="Una garita blanca alumbrada con linterna en un estacionamiento negro" tabindex="-1"><source src="media/level1.mp4" type="video/mp4"></video>
           <img class="view view-still" src="img/level1-dock.webp" alt="Una bodega de concreto con un montacargas bajo un foco" width="1920" height="1080" loading="lazy" decoding="async">
           <img class="view view-still" src="img/level1-smiler.webp" alt="Un pasillo con cajas de madera y algo que sonríe al fondo" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
-      <div class="level-info">
-        <h3 id="level-1-name"><span class="level-number">Nivel 1</span> Zona Habitable</h3>
+    </div>
+    <div class="split level-info">
+      <h3 id="level-1-name"><span class="level-number">Nivel 1</span> Zona Habitable</h3>
         <div class="level-side">
           <p>Bodegas de concreto donde se va la luz. Lo que vive aquí te caza por el ruido y por tu linterna.</p>
           <div class="places" role="group" aria-label="Lugares del Nivel 1">
@@ -150,19 +140,19 @@
             <button type="button" class="zoom" aria-label="Ampliar la captura del Nivel 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <section id="level-2" class="level level-2" aria-labelledby="level-2-name">
-    <div class="level-stage">
+    <div class="frame level-frame">
       <div class="views">
           <video class="view is-on" data-loop muted loop playsinline preload="none" poster="img/level2-loop.webp" aria-label="Una piscina cubierta enorme con columnas de azulejo" tabindex="-1"><source src="media/level2.mp4" type="video/mp4"></video>
           <img class="view view-still" src="img/level2-pools.webp" alt="Un tobogán azul que baja hacia agua verde" width="1920" height="1080" loading="lazy" decoding="async">
           <img class="view view-still" src="img/level2-palms.webp" alt="Una piscina clara con palmeras de plástico" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
-      <div class="level-info">
-        <h3 id="level-2-name"><span class="level-number">Nivel 2</span> Las Piscinas</h3>
+    </div>
+    <div class="split level-info">
+      <h3 id="level-2-name"><span class="level-number">Nivel 2</span> Las Piscinas</h3>
         <div class="level-side">
           <p>Agua, azulejo y válvulas. Bucea con poco aire, vacía el agua y encuentra el desagüe.</p>
           <div class="places" role="group" aria-label="Lugares del Nivel 2">
@@ -172,12 +162,11 @@
             <button type="button" class="zoom" aria-label="Ampliar la captura del Nivel 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <section id="level-3" class="level level-3" aria-labelledby="level-3-name">
-    <div class="level-stage">
+    <div class="frame level-frame">
       <div id="night" class="night" tabindex="0" role="application" aria-label="Visión nocturna. Mueve la cámara con el cursor, el dedo o las flechas y busca al Imitador." aria-describedby="night-message">
         <div class="night-world night-dark"><img src="img/level3-room.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
         <div class="night-seen">
@@ -194,8 +183,9 @@
           <span class="hud-battery" id="night-battery" data-bars="4">BAT <i></i><i></i><i></i><i></i></span>
         </div>
       </div>
-      <div class="level-info">
-        <h3 id="level-3-name"><span class="level-number">Nivel 3</span> Luces Apagadas</h3>
+    </div>
+    <div class="split level-info">
+      <h3 id="level-3-name"><span class="level-number">Nivel 3</span> Luces Apagadas</h3>
         <div class="level-side">
           <p>Oscuridad total. Sigue los pitidos de tres radios hasta el ascensor y no hagas caso a las voces: hablan con la tuya.</p>
           <p id="night-message" class="night-message" role="status">Hay alguien en este cuarto. Búscalo con la cámara. Tiene un susto.</p>
@@ -204,72 +194,63 @@
             <button type="button" class="place" data-gallery="level3-dormitory">Ver capturas</button>
           </div>
         </div>
-      </div>
     </div>
   </section>
 </section>
 
-<section id="creatures" class="creatures" aria-labelledby="creatures-title">
-  <div class="wrap creatures-head">
+<section id="creatures" class="wrap section creatures" aria-labelledby="creatures-title">
+  <div class="split section-head">
     <h2 id="creatures-title">Lo que vive abajo</h2>
     <p>Cada criatura caza de una forma distinta. Lo que te salva de una te delata con la siguiente.</p>
   </div>
-  <div id="creature-row" class="creature-row">
+  <div class="creature-row">
     <article class="creature creature-shadow" aria-labelledby="creature-shadow">
-      <img src="img/creature-shadow.webp" alt="Una figura negra y muy alta corre por un pasillo amarillo entre papeles y chispas" width="1100" height="800" loading="lazy" decoding="async">
+      <div class="frame creature-frame"><img src="img/creature-shadow.webp" alt="Una figura negra y muy alta corre por un pasillo amarillo entre papeles y chispas" width="1100" height="800" loading="lazy" decoding="async"></div>
       <div class="creature-text">
+        <p class="creature-where">Nivel 0</p>
         <h3 id="creature-shadow">La Sombra</h3>
-        <div class="creature-more">
-          <p class="creature-where">Nivel 0</p>
           <p>Acecha desde las esquinas y se esconde si la miras. Aprende los pasillos que más usas.</p>
           <p class="creature-tip">Alúmbrala con la linterna para espantarla.</p>
-        </div>
       </div>
     </article>
     <article class="creature creature-smiler" aria-labelledby="creature-smiler">
-      <img src="img/creature-smiler.webp" alt="Una cara negra con dos ojos blancos y una sonrisa llena de dientes" width="1100" height="800" loading="lazy" decoding="async">
+      <div class="frame creature-frame"><img src="img/creature-smiler.webp" alt="Una cara negra con dos ojos blancos y una sonrisa llena de dientes" width="1100" height="800" loading="lazy" decoding="async"></div>
       <div class="creature-text">
+        <p class="creature-where">Nivel 1</p>
         <h3 id="creature-smiler">El Sonriente</h3>
-        <div class="creature-more">
-          <p class="creature-where">Nivel 1</p>
           <p>No pisa la luz: la rodea, espera en la orilla y apaga las lámparas.</p>
           <p class="creature-tip">Apaga la linterna y corre hacia una lámpara.</p>
-        </div>
       </div>
     </article>
     <article class="creature creature-drowned" aria-labelledby="creature-drowned">
-      <img src="img/creature-drowned.webp" alt="Una criatura pálida de pelo largo y mojado que avanza en cuatro patas y grita" width="1100" height="800" loading="lazy" decoding="async">
+      <div class="frame creature-frame"><img src="img/creature-drowned.webp" alt="Una criatura pálida de pelo largo y mojado que avanza en cuatro patas y grita" width="1100" height="800" loading="lazy" decoding="async"></div>
       <div class="creature-text">
+        <p class="creature-where">Nivel 2</p>
         <h3 id="creature-drowned">El Ahogado</h3>
-        <div class="creature-more">
-          <p class="creature-where">Nivel 2</p>
           <p>Oye cada chapoteo. Bucea, asoma los ojos y te espera junto a las escaleras.</p>
           <p class="creature-tip">Camina lento o bucea: así casi no haces ruido.</p>
-        </div>
       </div>
     </article>
     <article class="creature creature-imitator" aria-labelledby="creature-imitator">
-      <img src="img/creature-imitator.webp" alt="Una cara deforme se asoma entre las puertas de un ascensor y las sujeta con dedos de hueso" width="1100" height="800" loading="lazy" decoding="async">
+      <div class="frame creature-frame"><img src="img/creature-imitator.webp" alt="Una cara deforme se asoma entre las puertas de un ascensor y las sujeta con dedos de hueso" width="1100" height="800" loading="lazy" decoding="async"></div>
       <div class="creature-text">
+        <p class="creature-where">Nivel 3</p>
         <h3 id="creature-imitator">Los Imitadores</h3>
-        <div class="creature-more">
-          <p class="creature-where">Nivel 3</p>
           <p>Cazan en pareja. Uno te llama con tu propia voz y el otro llega por detrás.</p>
           <p class="creature-tip">Míralos con la cámara: mientras los ves, no se mueven.</p>
-        </div>
       </div>
     </article>
   </div>
 </section>
 
-<section id="trailer" class="trailer" aria-labelledby="trailer-title">
-  <a class="trailer-open" href="media/trailer.mp4" data-play-trailer>
-    <img src="img/trailer-poster.webp" alt="El protagonista salta sobre un escritorio mientras una sombra lo persigue" width="1920" height="800" loading="lazy" decoding="async">
-    <span class="trailer-label">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 8 92 50 22 92z"/></svg>
-      <span id="trailer-title" class="trailer-title" role="heading" aria-level="2">Mira el tráiler</span>
-      <span>45 segundos, con sonido. Tiene destellos y cortes rápidos.</span>
-    </span>
+<section id="trailer" class="wrap section trailer" aria-labelledby="trailer-title">
+  <div class="split section-head">
+    <h2 id="trailer-title">Mira el tráiler</h2>
+    <p>Dura 45 segundos y tiene sonido. Todo está grabado dentro del juego. Tiene destellos y cortes rápidos.</p>
+  </div>
+  <a class="frame trailer-open" href="media/trailer.mp4" data-play-trailer aria-label="Reproducir el tráiler">
+    <img class="cover" src="img/trailer-poster.webp" alt="El protagonista salta sobre un escritorio mientras una sombra lo persigue" width="1920" height="800" loading="lazy" decoding="async">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 12 88 50 26 88z"/></svg></span>
   </a>
 </section>
 
@@ -281,8 +262,8 @@
   </div>
 </section>
 
-<section id="controls" class="wrap controls" aria-labelledby="controls-title">
-  <div class="controls-head">
+<section id="controls" class="wrap section controls" aria-labelledby="controls-title">
+  <div class="split section-head">
     <h2 id="controls-title">Controles</h2>
     <p class="controls-hint">Pulsa las teclas en tu teclado o pasa el cursor por encima.</p>
   </div>
@@ -316,7 +297,7 @@
     <div class="news-lead">
       <h2 id="news-title">Lo nuevo de la 0.5</h2>
       <p>La versión que rehízo el juego por dentro.</p>
-      <img src="img/fall-floor.webp" alt="El piso del pasillo se rompe y el protagonista cae con los brazos abiertos" width="1920" height="800" loading="lazy" decoding="async">
+      <img class="cover" src="img/fall-floor.webp" alt="El piso del pasillo se rompe y el protagonista cae con los brazos abiertos" width="1920" height="800" loading="lazy" decoding="async">
     </div>
     <ul class="news-list">
       <li><h3>Siete cinemáticas en 3D</h3><p>La oficina, las huidas entre niveles, el desagüe y el ascensor, hechas con el mismo motor del juego.</p></li>
@@ -501,6 +482,6 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script type="module" src="app/0.5.1/js/app.js"></script>
+<script type="module" src="app/0.5.2/js/app.js"></script>
 </body>
 </html>

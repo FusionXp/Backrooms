@@ -1,0 +1,18 @@
+/* Cover */
+
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding: 130px var(--gutter) clamp(48px, 9vh, 120px); overflow: hidden; isolation: isolate; }
+.hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.72) 34%, rgb(0 0 0 / 0) 74%), linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 20%); }
+.hero-text { width: 100%; }
+
+.title { font-family: var(--font-title); font-weight: 400; font-size: clamp(2.7rem, 12.6vw, 20rem); line-height: 1; white-space: nowrap; margin: 0 0 clamp(20px, 3.4vh, 48px); color: #ffe9a6; text-shadow: 0 6px 60px rgb(0 0 0 / 0.55); }
+.hero-foot { display: grid; gap: 32px; }
+.tagline { margin: 0 0 14px; font-size: clamp(1.2rem, 1.7vw, 1.65rem); line-height: 1.5; color: #fff; max-width: 32em; }
+.hero-note { margin: 0; color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 18px; }
+
+@media (min-width: 900px) { .hero-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; } }
+@media (max-width: 899px) { .hero-video { object-position: 46% 50%; } }
+@media (max-width: 600px) { .title { font-size: 15.2vw; } }
+@media (max-width: 480px) { .actions .btn { flex: 1 1 100%; } }
+@media (max-height: 520px) { .hero { padding-block: 100px 32px; } .title { font-size: min(12.6vw, 5.4rem); } }

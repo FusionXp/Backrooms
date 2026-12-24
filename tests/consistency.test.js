@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ASSETS_VERSION, FALL, RELEASE, SITE } from "../app/0.5.1/js/config.js";
-import { ROWS } from "../app/0.5.1/js/data/keyboard.js";
-import { SECTION_IDS } from "../app/0.5.1/js/lib/routes.js";
-import { SCREENSHOTS } from "../app/0.5.1/js/data/screenshots.js";
-import { formatDate } from "../app/0.5.1/js/lib/format.js";
+import { ASSETS_VERSION, RELEASE, SITE } from "../app/0.5.2/js/config.js";
+import { ROWS } from "../app/0.5.2/js/data/keyboard.js";
+import { SECTION_IDS } from "../app/0.5.2/js/lib/routes.js";
+import { SCREENSHOTS } from "../app/0.5.2/js/data/screenshots.js";
+import { formatDate } from "../app/0.5.2/js/lib/format.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -46,7 +46,7 @@ test("every route has a section in the page, and every section has a route", () 
 
 test("every internal link points to a section that exists", () => {
   const hrefs = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-  assert.ok(hrefs.length > 10);
+  assert.ok(hrefs.length >= 8);
   const broken = hrefs.filter((id) => id !== "main" && !SECTION_IDS.includes(id));
   assert.deepEqual(broken, []);
   assert.ok(htmlIds.has("main"));
@@ -200,10 +200,6 @@ test("the site stays light", () => {
   const files = ["app", "fonts", "img", "media"].flatMap(listFiles);
   for (const file of files) assert.ok(statSync(join(root, file)).size < 20 * 1024 * 1024, file);
   for (const shot of SCREENSHOTS) assert.ok(statSync(join(root, shot.file)).size < 300 * 1024, shot.file);
-  const fall = listFiles("img/fall");
-  assert.equal(fall.length, FALL.frames);
-  const total = fall.reduce((sum, file) => sum + statSync(join(root, file)).size, 0);
-  assert.ok(total < 3 * 1024 * 1024, `fall frames: ${total}`);
 });
 
 test("every local file named in the page or in the styles exists", () => {

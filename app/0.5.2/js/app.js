@@ -3,11 +3,8 @@ import { initRouter } from "./ui/router.js";
 import { initMenu } from "./ui/menu.js";
 import { initScroll } from "./ui/scroll.js";
 import { initLoops } from "./ui/loops.js";
-import { initFlashlight } from "./ui/flashlight.js";
-import { initFall } from "./ui/fall.js";
 import { initLevels } from "./ui/levels.js";
 import { initNight } from "./ui/night.js";
-import { initCreatures } from "./ui/creatures.js";
 import { initSound } from "./ui/sound.js";
 import { initTheater } from "./ui/theater.js";
 import { initViewer } from "./ui/viewer.js";
@@ -31,19 +28,15 @@ const loops = initLoops();
 const night = initNight(sound);
 const viewer = initViewer();
 const levels = initLevels(viewer, sound);
-const fall = initFall();
 
 initMotion(getStorage(), (reduced) => {
   loops.setAllowed(!reduced);
   night.setAllowed(!reduced);
-  fall.setAllowed(!reduced);
 });
 
 initRouter();
 initMenu();
-initFlashlight();
-initCreatures();
 initTheater(sound);
 initControls(() => viewer.isOpen());
 initDownload();
-initScroll([levels.update, fall.update]);
+initScroll(levels.update);

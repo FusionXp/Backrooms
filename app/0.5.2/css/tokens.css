@@ -19,8 +19,10 @@
   --font-head: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-text: "Barlow", system-ui, sans-serif;
 
-  --gutter: clamp(20px, 4.4vw, 120px);
-  --gap: clamp(80px, 11vw, 168px);
+  --gutter: clamp(24px, 6vw, 160px);
+  --gap: clamp(88px, 11vw, 224px);
+  --radius: 6px;
+
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   color-scheme: dark;

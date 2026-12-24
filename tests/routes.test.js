@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveRoute, SECTION_IDS, LEGACY_IDS } from "../app/0.5.1/js/lib/routes.js";
+import { resolveRoute, SECTION_IDS, LEGACY_IDS } from "../app/0.5.2/js/lib/routes.js";
 
 test("an empty hash needs no action", () => {
   assert.deepEqual(resolveRoute(""), { type: "none" });

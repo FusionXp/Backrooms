@@ -12,7 +12,7 @@
   position: absolute; left: 44%; top: 31.9%; width: 11.5%; height: auto; max-width: none; mix-blend-mode: screen;
   transform-origin: 50% 9.8%; transform: translateX(var(--figure-x, 0)) scale(var(--figure-scale, 1));
 }
-.night-face { position: absolute; left: 50%; top: 50%; width: auto; height: 118%; max-width: none; transform: translate(-46%, -46%); opacity: 0; visibility: hidden; pointer-events: none; }
+.night-face { position: absolute; left: 50%; top: 50%; width: auto; height: 118%; max-width: none; transform: translate(-46%, -46%); opacity: 0; visibility: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent); }
 
 :root[data-motion="full"] .night-dark { display: block; filter: brightness(0.24) saturate(0.35); }
 :root[data-motion="full"] .night-seen {
@@ -23,9 +23,9 @@
 :root[data-motion="full"] .night.is-caught .night-world { visibility: hidden; }
 :root[data-motion="full"] .night.is-caught .night-face { opacity: 1; visibility: visible; animation: lunge 0.5s var(--ease); }
 @keyframes lunge { from { transform: translate(-46%, -46%) scale(0.72); } to { transform: translate(-46%, -46%) scale(1); } }
-.night-message { min-height: 2.9em; color: var(--night) !important; font-weight: 600; }
+.night-message { min-height: 3.3em; color: var(--night) !important; font-weight: 600; }
 
-.hud { position: absolute; inset: 78px var(--gutter) 24px; pointer-events: none; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; }
+.hud { position: absolute; inset: clamp(16px, 2.2vw, 40px); pointer-events: none; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; }
 .corner { position: absolute; width: 34px; height: 34px; border: 0 solid #fff; }
 .corner-a { left: 0; top: 0; border-width: 3px 0 0 3px; }
 .corner-b { right: 0; top: 0; border-width: 3px 3px 0 0; }
@@ -34,10 +34,9 @@
 .hud-rec { position: absolute; left: 22px; top: 16px; color: #ff5548; }
 .hud-rec::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: currentcolor; }
 .hud-time { position: absolute; right: 22px; top: 16px; font-variant-numeric: tabular-nums; }
-.hud-battery { position: absolute; right: 22px; top: 46px; display: flex; align-items: center; gap: 4px; }
+.hud-battery { position: absolute; right: 22px; top: 50px; display: flex; align-items: center; gap: 4px; }
 .hud-battery i { width: 9px; height: 15px; border: 1.5px solid #fff; background: #fff; }
 .hud-battery[data-bars="3"] i:nth-of-type(n + 4), .hud-battery[data-bars="2"] i:nth-of-type(n + 3), .hud-battery[data-bars="1"] i:nth-of-type(n + 2), .hud-battery[data-bars="0"] i { background: transparent; }
 
 @media (hover: hover) and (pointer: fine) { :root[data-motion="full"] .night { cursor: crosshair; } }
-@media (max-width: 800px) { .night { bottom: 36%; } .hud { inset: 74px 14px 14px; } .corner-c, .corner-d { display: none; } }
-@media (max-height: 520px) { .night { bottom: 0; } }
+@media (max-width: 700px) { .hud { inset: 14px; font-size: 1.05rem; } .hud-battery { top: 42px; } }

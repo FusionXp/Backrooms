@@ -124,15 +124,15 @@ A static page: plain HTML, CSS and JavaScript (ES modules). No framework, no bui
 
 ### Features
 
-- **The fall:** scrolling plays the opening scene of the game frame by frame on a canvas (110 pictures, about 2 MB, loaded only when you get close).
-- **Four levels, one per screen.** Each one stays for a moment and the next one covers it, like falling a floor. Every level has its own light, looping footage of the game and several places to visit.
+- The opening scene of the game plays by itself when it is on screen, silent and in a loop.
+- **Four levels**, each one in its own frame with looping footage of the game and several places to visit.
 - **Level 3 is playable:** the pointer, the finger or the arrow keys move a camera with night vision. The Imitator freezes while you look at it and gets closer when you do not. The rules are plain functions in `lib/night.js`, with tests.
 - Ambient music of each level, composed for the game. Off by default and not downloaded until the visitor turns it on.
 - The four creatures with how they hunt and how to survive them.
 - Trailer in a dialog: nothing downloads or sounds before pressing play.
 - A keyboard that lights up with the real keys and explains each one.
 - Image viewer on the native `<dialog>`: Escape key, focus trap, swipe on phones, arrow keys.
-- "Reduce animations" switch in the footer. It also follows `prefers-reduced-motion`: the fall becomes three pictures, the videos stop and Level 3 shows the lit room.
+- "Reduce animations" switch in the footer. It also follows `prefers-reduced-motion`: the videos stop and Level 3 shows the lit room.
 - Everything can be read without JavaScript.
 - Unknown addresses go to a friendly `404.html`; unknown or old `#hashes` are cleaned or mapped to the new ones.
 
@@ -143,15 +143,15 @@ index.html            the page (Spanish text, English code)
 404.html              page for unknown addresses
 fonts/                Special Elite, Barlow and Barlow Condensed, self-hosted (no Google Fonts)
 img/                  screenshots, portraits and posters (WebP)
-img/fall/             the 110 frames of the opening scene
+img/fall/             only used by app/0.5.1; delete both with the next version
 media/                trailer and silent loops (H.264), ambient music (MP3)
-app/0.5.1/            CSS and JavaScript of this version (see "Changing CSS or JavaScript")
-  css/                one file per topic (tokens, base, hero, fall, levels, night, creatures...)
+app/0.5.2/            CSS and JavaScript of this version (see "Changing CSS or JavaScript")
+  css/                one file per topic (tokens, base, hero, story, levels, night, creatures...)
   js/
     config.js         release data (version, date, size, link, SHA-256), site url, timings
     app.js            starts everything
     data/             screenshots and keyboard layout
-    lib/              pure functions (routes, fall, night, gallery, date format)
+    lib/              pure functions (routes, night, gallery, date format)
     services/         preferences saved in the browser
     ui/               one module per behavior
 tests/                node:test checks
@@ -167,7 +167,7 @@ tests/                node:test checks
 
 ### Changing CSS or JavaScript
 
-Browsers keep these files in their cache. To make sure nobody gets the new page with old styles, copy the folder with a new name (`app/0.5.1` to `app/0.5.2`), update `ASSETS_VERSION` in `config.js` and replace the paths in `index.html`, `404.html` and `tests/`. `npm test` fails if any of them disagree.
+Browsers keep these files in their cache. To make sure nobody gets the new page with old styles, copy the folder with a new name (`app/0.5.2` to `app/0.5.3`), update `ASSETS_VERSION` in `config.js` and replace the paths in `index.html`, `404.html` and `tests/`. `npm test` fails if any of them disagree.
 
 GitHub Pages lets browsers keep each page for about 10 minutes, so for a while some visitors still have the previous `index.html`. Leave the previous folder in `app/` when you publish a change, and delete the one before it.
 

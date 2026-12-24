@@ -1,15 +1,12 @@
-// The four levels: stacked screens, the depth marker and the places of each level.
+// The four levels: the places of each one and the music that goes with it.
 
 import { SCREENSHOTS } from "../data/screenshots.js";
 import { findIndexById } from "../lib/gallery.js";
-import { clamp } from "../lib/fall.js";
 import { byId } from "./dom.js";
 
 export function initLevels(viewer, sound) {
   const container = byId("levels");
-  const marker = byId("descent");
   const levels = [...container.querySelectorAll(".level")];
-  const markerLinks = [...marker.querySelectorAll("a")];
 
   function openShot(id) {
     viewer.open(SCREENSHOTS, Math.max(0, findIndexById(SCREENSHOTS, id)));
@@ -33,28 +30,11 @@ export function initLevels(viewer, sound) {
     button.addEventListener("click", () => openShot(button.dataset.gallery));
   });
 
+  // The music follows the last level that reached the middle of the screen.
   function update() {
-    const screen = window.innerHeight;
-    const box = container.getBoundingClientRect();
-    const tops = levels.map((level) => level.getBoundingClientRect().top);
-    const inside = box.top < screen * 0.5 && box.bottom > screen * 0.5;
-    let current = 0;
-
-    tops.forEach((top, index) => {
-      if (top < screen * 0.5) current = index;
-      // The next level starts to cover this one after a screen and a half.
-      const leave = clamp((-top - screen * 1.5) / screen, 0, 1);
-      if (index < levels.length - 1) levels[index].style.setProperty("--leave", leave.toFixed(3));
-    });
-
-    marker.classList.toggle("is-on", inside);
-    markerLinks.forEach((link, index) => {
-      const isCurrent = inside && index === current;
-      link.classList.toggle("is-current", isCurrent);
-      if (isCurrent) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-    sound.setLevel(box.top > screen * 0.5 ? 0 : current);
+    const middle = window.innerHeight * 0.5;
+    const passed = levels.filter((level) => level.getBoundingClientRect().top < middle).length;
+    sound.setLevel(Math.max(0, passed - 1));
   }
 
   return { update };

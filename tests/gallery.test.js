@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findIndexById, wrapIndex, viewerCaption, swipeStep } from "../app/0.5.1/js/lib/gallery.js";
-import { SCREENSHOTS } from "../app/0.5.1/js/data/screenshots.js";
+import { findIndexById, wrapIndex, viewerCaption, swipeStep } from "../app/0.5.2/js/lib/gallery.js";
+import { SCREENSHOTS } from "../app/0.5.2/js/data/screenshots.js";
 
 test("screenshot ids are unique and found by id", () => {
   const ids = SCREENSHOTS.map((shot) => shot.id);

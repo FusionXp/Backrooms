@@ -4,7 +4,7 @@
 import { LAYOUT } from "../config.js";
 import { byId } from "./dom.js";
 
-export function initScroll(updaters) {
+export function initScroll(onUpdate) {
   const header = byId("site-header");
   const links = [...document.querySelectorAll("#main-menu a")].map((link) => ({
     link,
@@ -12,7 +12,6 @@ export function initScroll(updaters) {
   }));
 
   let waiting = false;
-  let last = window.scrollY;
 
   function update() {
     waiting = false;
@@ -21,10 +20,6 @@ export function initScroll(updaters) {
     const boxes = links.map(({ section }) => section?.getBoundingClientRect() ?? null);
 
     header.classList.toggle("is-solid", scrolled > LAYOUT.headerSolidAfterPx);
-    if (Math.abs(scrolled - last) > 6 || scrolled < window.innerHeight * 0.5) {
-      header.classList.toggle("is-away", scrolled > last && scrolled > window.innerHeight * 0.5);
-      last = scrolled;
-    }
     links.forEach(({ link }, index) => {
       const box = boxes[index];
       const isCurrent = box !== null && box.top < line && box.bottom > line;
@@ -32,7 +27,7 @@ export function initScroll(updaters) {
       if (isCurrent) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    updaters.forEach((run) => run());
+    onUpdate();
   }
 
   function request() {

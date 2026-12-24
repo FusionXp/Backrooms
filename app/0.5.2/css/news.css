@@ -1,0 +1,13 @@
+/* What is new: printed on the wallpaper color of the first level */
+
+.news { background: var(--lobby); color: var(--ink); padding-block: var(--gap); }
+.news-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(64px, 8vw, 160px); align-items: start; }
+.news-lead > p { margin: 26px 0 48px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); }
+.news-lead img { height: auto; aspect-ratio: 16 / 10; object-position: 62% 50%; border-radius: var(--radius); }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { padding: 36px 0 40px; border-top: 3px solid var(--ink); }
+.news-list h3 { font-size: clamp(1.9rem, 2.7vw, 2.9rem); line-height: 1.1; margin-bottom: 16px; }
+.news-list p { margin: 0; font-size: 1.2rem; }
+.news ::selection { background: var(--ink); color: var(--lobby); }
+@media (min-width: 901px) { .news-lead { position: sticky; top: 120px; } }
+@media (max-width: 900px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,7 +1,7 @@
 // Rules of the Level 3 scene, without any page code so they can be tested.
 // The Imitator freezes while the camera sees it and gets closer while it does not.
 
-import { clamp } from "./fall.js";
+import { clamp } from "./math.js";
 
 export const NIGHT = Object.freeze({
   // Where it stands at each step: `x` goes from -1 (left edge) to 1 (right edge).
