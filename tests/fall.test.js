@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { coverRect, focusAt, nearestLoaded, progressToFrame, sceneProgress } from "../app/0.5.0/js/lib/fall.js";
+import { coverRect, focusAt, nearestLoaded, progressToFrame, sceneProgress } from "../app/0.5.1/js/lib/fall.js";
 
 test("the scroll position becomes a progress between 0 and 1", () => {
   assert.equal(sceneProgress(200, 5000, 1000), 0);

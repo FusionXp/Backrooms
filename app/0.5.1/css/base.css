@@ -1,0 +1,57 @@
+/* Reset, typography, shared layout and buttons */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* Everything grows a little on wide screens, so it never looks lost in the middle. */
+html { font-size: clamp(100%, 0.5rem + 0.56vw, 150%); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--black); }
+body {
+  margin: 0; background: var(--black); color: var(--text);
+  font-family: var(--font-text); font-size: 1.125rem; line-height: 1.55;
+  overflow-x: clip;
+}
+body.no-scroll { overflow: hidden; }
+
+img, video, canvas { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 700; line-height: 0.92; text-wrap: balance; }
+h2 { font-size: clamp(3.4rem, 9vw, 8.5rem); letter-spacing: -0.012em; }
+h3 { font-size: 1.7rem; line-height: 1.05; }
+p { margin: 0 0 1em; max-width: 60ch; text-wrap: pretty; }
+a { color: var(--lobby); text-underline-offset: 4px; }
+a:hover { color: #fff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+::selection { background: var(--lobby); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--lobby); outline-offset: 4px; }
+
+.wrap { width: 100%; max-width: 112rem; margin-inline: auto; padding-inline: var(--gutter); }
+.small { font-size: 1rem; color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px;
+  background: var(--lobby); color: var(--ink); font-weight: 600; transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; color: var(--ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px;
+  border: 2px solid var(--lobby); background: var(--lobby); color: var(--ink);
+  font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; line-height: 1.1; text-align: center; text-decoration: none;
+  cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.12s var(--ease);
+}
+.btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.btn:active { transform: translateY(2px); }
+.btn-outline { background: rgb(0 0 0 / 0.45); border-color: #fff; color: #fff; }
+.btn-large { min-height: 76px; padding-inline: 44px; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.btn-small { min-height: 44px; padding: 4px 18px; font-size: 1.2rem; }
+
+.tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 4px 14px;
+  border: 1px solid rgb(255 255 255 / 0.45); background: rgb(0 0 0 / 0.45); color: #fff;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.tool:hover, .tool[aria-pressed="true"] { background: #fff; color: #000; }
+.tool svg { width: 22px; height: 22px; fill: currentcolor; }
+.tool svg .waves { fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
+.tool[aria-pressed="true"] svg .waves { opacity: 1; }

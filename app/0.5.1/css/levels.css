@@ -1,0 +1,62 @@
+/* The levels. Each one stays on screen for a moment and the next one covers it, like falling a floor. */
+
+.levels { position: relative; }
+.level { position: relative; }
+.level-0 { --accent: var(--lobby); }
+.level-1 { --accent: var(--concrete); }
+.level-2 { --accent: var(--water); }
+.level-3 { --accent: var(--night); }
+
+.level-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #000; isolation: isolate; }
+.views, .view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view { object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+.view.is-on { opacity: 1; }
+.level-stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.66) 26%, transparent 58%); }
+
+.level-info {
+  position: absolute; inset: auto 0 0; z-index: 2; pointer-events: none;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: end; gap: 18px clamp(24px, 5vw, 90px);
+  padding: 0 calc(var(--gutter) + 30px) clamp(26px, 5.5vh, 60px) var(--gutter);
+}
+.level-info button { pointer-events: auto; }
+.level-info h3 { font-size: clamp(3.9rem, 11.2vw, 12.5rem); line-height: 0.8; letter-spacing: -0.018em; color: #fff; }
+.level-number { display: block; margin-bottom: 0.3em; font-family: var(--font-title); font-weight: 400; font-size: clamp(1.5rem, 2.9vw, 3rem); line-height: 1; letter-spacing: 0; color: var(--accent); }
+.level-side p { margin: 0 0 18px; color: #fff; font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.45; max-width: 32em; }
+.places { display: flex; flex-wrap: wrap; gap: 8px; }
+.place, .zoom {
+  min-height: 44px; padding: 4px 14px; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(0 0 0 / 0.6); color: #fff;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.place:hover, .zoom:hover { border-color: var(--accent); color: var(--accent); }
+.place[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+.zoom { width: 44px; padding: 0; display: grid; place-items: center; }
+.zoom svg { width: 20px; height: 20px; fill: none; stroke: currentcolor; stroke-width: 2.4; }
+
+/* The stacking needs motion; without it the levels are simply one after another. */
+:root[data-motion="full"] .level { height: 250vh; height: 250svh; margin-bottom: -100vh; margin-bottom: -100svh; pointer-events: none; }
+:root[data-motion="full"] .level:last-child { height: 150vh; height: 150svh; margin-bottom: 0; }
+:root[data-motion="full"] .level-stage { position: sticky; top: 0; pointer-events: auto; box-shadow: 0 -30px 80px #000; }
+:root[data-motion="full"] .views { transform: scale(calc(1.06 - 0.06 * var(--leave, 0))); filter: brightness(calc(1 - 0.75 * var(--leave, 0))); }
+:root[data-motion="full"] .view-still.is-on { animation: look-around 16s ease-in-out infinite alternate; }
+@keyframes look-around { from { transform: scale(1.02) translateX(-0.8%); } to { transform: scale(1.09) translateX(1.2%); } }
+
+@media (max-width: 800px) {
+  .level-info { grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); gap: 16px; }
+  .level-info h3 { font-size: clamp(3.8rem, 20vw, 7rem); }
+  .level-3 .level-info h3 { font-size: clamp(3.4rem, 17vw, 6rem); }
+  .level-side p { margin-bottom: 14px; }
+  /* The pictures are wide: on a phone they take the top of the screen and fade into the text. */
+  .views { height: 66%; }
+  .level-stage::before { background: linear-gradient(to top, #000 34%, rgb(0 0 0 / 0.55) 48%, transparent 66%); }
+}
+
+/* Phones held sideways */
+@media (max-height: 520px) {
+  .level-stage { min-height: 0; }
+  .views { height: 100%; }
+  .level-info { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); padding-bottom: 14px; }
+  .level-info h3, .level-3 .level-info h3 { font-size: 3.4rem; }
+  .level-number { font-size: 1.2rem; }
+  .level-side p { margin-bottom: 8px; font-size: 1rem; line-height: 1.3; }
+  .level-3 .level-side p:first-child { display: none; }
+}

@@ -1,0 +1,27 @@
+/* Design tokens. Every level has its own light: the accent changes as you go down. */
+
+:root {
+  --black: #000;
+  --carbon: #14120e;
+  --line: #3b362c;
+  --text: #ece5d3;
+  --muted: #b8af9a;
+  --ink: #171002;
+
+  --lobby: #e9bd3e;
+  --concrete: #c9c4b8;
+  --water: #5fd4c4;
+  --night: #58f08c;
+  --blood: #e0382b;
+  --accent: var(--lobby);
+
+  --font-title: "Special Elite", "Courier New", monospace;
+  --font-head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Barlow", system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4.4vw, 120px);
+  --gap: clamp(80px, 11vw, 168px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: dark;
+}

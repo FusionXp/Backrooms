@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ASSETS_VERSION, FALL, RELEASE, SITE } from "../app/0.5.0/js/config.js";
-import { ROWS } from "../app/0.5.0/js/data/keyboard.js";
-import { SECTION_IDS } from "../app/0.5.0/js/lib/routes.js";
-import { SCREENSHOTS } from "../app/0.5.0/js/data/screenshots.js";
-import { formatDate } from "../app/0.5.0/js/lib/format.js";
+import { ASSETS_VERSION, FALL, RELEASE, SITE } from "../app/0.5.1/js/config.js";
+import { ROWS } from "../app/0.5.1/js/data/keyboard.js";
+import { SECTION_IDS } from "../app/0.5.1/js/lib/routes.js";
+import { SCREENSHOTS } from "../app/0.5.1/js/data/screenshots.js";
+import { formatDate } from "../app/0.5.1/js/lib/format.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");

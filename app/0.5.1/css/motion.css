@@ -1,0 +1,5 @@
+/* Reduced motion: system setting or the switch in the footer */
+
+:root[data-motion="reduced"] { scroll-behavior: auto; }
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after { transition: none !important; animation: none !important; }
+@media (scripting: none) { html { scroll-behavior: auto; } }

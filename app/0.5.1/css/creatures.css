@@ -1,0 +1,36 @@
+/* The four creatures: tall doors that open when you get close */
+
+.creatures { position: relative; padding: var(--gap) 0 0; background: #000; }
+.creatures-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(24px, 5vw, 90px); margin-bottom: clamp(32px, 5vw, 72px); }
+.creatures-head p { margin: 0 0 0.5em; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.4; }
+
+.creature-row { display: flex; gap: 4px; height: min(86vh, 70rem); }
+.creature { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: #000; transition: flex-grow 0.6s var(--ease); }
+.creature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.5s; }
+.creature-shadow > img { object-position: 47% 50%; }
+.creature-smiler > img { object-position: 50% 40%; top: -9%; }
+.creature-drowned > img { object-position: 56% 40%; }
+.creature-imitator > img { object-position: 50% 40%; }
+.creature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.95), rgb(0 0 0 / 0.55) 34%, transparent 62%); }
+.creature-text { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(20px, 2.2vw, 40px); }
+.creature h3 { font-size: clamp(2rem, 2.9vw, 4rem); line-height: 0.88; color: #fff; transition: font-size 0.4s var(--ease); }
+.creature-more { width: min(34em, calc(100vw - 80px)); margin-top: 14px; }
+.creature-more p { margin: 0 0 8px; color: #fff; }
+.creature-where { font-family: var(--font-title); }
+.creature-tip { font-weight: 600; color: var(--lobby) !important; }
+
+@media (min-width: 901px) {
+  .is-ready .creature:not(.is-open) > img { filter: brightness(0.55) saturate(0.6); }
+  .is-ready .creature.is-open { flex-grow: 2.9; }
+  .is-ready .creature.is-open h3 { font-size: clamp(3rem, 5vw, 6rem); }
+  .is-ready .creature-more { width: min(34em, calc(49vw - 70px)); display: grid; grid-template-rows: 1fr; transition: opacity 0.35s 0.15s; }
+  .is-ready .creature:not(.is-open) .creature-more { opacity: 0; visibility: hidden; position: absolute; transition: none; }
+}
+@media (max-width: 900px) {
+  .creatures-head { grid-template-columns: minmax(0, 1fr); }
+  .creature-row { flex-direction: column; height: auto; }
+  .creature { flex: none; height: 142vw; max-height: 92vh; min-height: 500px; }
+  .creature > img { height: 70%; top: 0; }
+  .creature::after { background: linear-gradient(to top, #000 30%, rgb(0 0 0 / 0.5) 44%, transparent 60%); }
+  .creature h3 { font-size: 3.6rem; }
+}
