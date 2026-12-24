@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/readme/banner.png" alt="Backrooms - Bigotes Group" width="100%">
+<img src="img/readme/banner-0.5.jpg" alt="BACKROOMS, Beta 0.5: a creature at the end of a yellow corridor" width="100%">
 
 <br>
 
