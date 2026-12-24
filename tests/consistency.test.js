@@ -231,7 +231,9 @@ test("nothing private is published", () => {
 // Browsers keep CSS and JavaScript for a while. If a new page loaded old files with the
 // same names it would look broken, so the files of each version live in their own folder.
 test("the page only loads CSS and JavaScript of the current assets version", () => {
-  assert.deepEqual(readdirSync(join(root, "app")), [ASSETS_VERSION]);
+  const versions = readdirSync(join(root, "app"));
+  assert.ok(versions.includes(ASSETS_VERSION));
+  assert.ok(versions.length <= 2, "keep only the current version and the previous one");
   for (const file of ["index.html", "404.html"]) {
     const used = [...read(file).matchAll(/(?:src|href)="([^"]+\.(?:css|js))"/g)].map((match) => match[1]);
     assert.ok(used.length > 0);

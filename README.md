@@ -167,7 +167,9 @@ tests/                node:test checks
 
 ### Changing CSS or JavaScript
 
-Browsers keep these files in their cache. To make sure nobody gets the new page with old styles, rename the folder (`app/0.5.0` to `app/0.5.1`), update `ASSETS_VERSION` in `config.js` and replace the paths in `index.html`, `404.html` and `tests/`. `npm test` fails if any of them disagree.
+Browsers keep these files in their cache. To make sure nobody gets the new page with old styles, copy the folder with a new name (`app/0.5.0` to `app/0.5.1`), update `ASSETS_VERSION` in `config.js` and replace the paths in `index.html`, `404.html` and `tests/`. `npm test` fails if any of them disagree.
+
+GitHub Pages lets browsers keep each page for about 10 minutes, so for a while some visitors still have the previous `index.html`. Leave the previous folder in `app/` when you publish a change, and delete the one before it.
 
 ### Security
 
