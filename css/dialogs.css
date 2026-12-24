@@ -1,0 +1,19 @@
+/* Trailer theater, image viewer and toast */
+
+.theater, .viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); }
+.theater[open], .viewer[open] { display: flex; align-items: center; justify-content: center; }
+.theater::backdrop, .viewer::backdrop { background: rgb(0 0 0 / 0.96); }
+.theater video { width: min(100vw, 177.78vh); height: auto; max-height: 100vh; aspect-ratio: 16 / 9; background: #000; }
+.viewer-figure { margin: 0; text-align: center; }
+.viewer-figure img { max-width: min(94vw, 1700px); max-height: 84vh; margin: 0 auto; }
+.viewer-figure figcaption { margin-top: 14px; font-family: var(--font-head); font-weight: 600; font-size: 1.35rem; }
+
+.round { position: absolute; z-index: 2; width: 54px; height: 54px; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 50%; background: rgb(0 0 0 / 0.75); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.round:hover { background: #fff; color: #000; }
+#theater-close, #viewer-close { top: 16px; right: 16px; }
+.viewer-arrow { top: calc(50% - 27px); }
+.viewer-prev { left: 16px; }
+.viewer-next { right: 16px; }
+@media (max-width: 700px) { .viewer-arrow { top: auto; bottom: 28px; } }
+
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 14px 24px; background: #fff; color: #000; font-weight: 600; text-align: center; }

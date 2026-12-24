@@ -4,7 +4,6 @@
 import { LAYOUT } from "../config.js";
 import { viewerCaption, wrapIndex, swipeStep } from "../lib/gallery.js";
 import { byId } from "./dom.js";
-import { isMotionReduced } from "./motion.js";
 
 export function initViewer() {
   const dialog = byId("viewer");
@@ -22,14 +21,8 @@ export function initViewer() {
     image.src = shot.file;
     image.alt = shot.caption;
     caption.textContent = viewerCaption(shot, index, shots.length);
-    prev.classList.toggle("is-hidden", shots.length < 2);
-    next.classList.toggle("is-hidden", shots.length < 2);
-    if (!isMotionReduced()) {
-      image.animate(
-        [{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "none" }],
-        { duration: 400, easing: "ease" },
-      );
-    }
+    prev.hidden = shots.length < 2;
+    next.hidden = shots.length < 2;
   }
 
   function open(list, startIndex) {

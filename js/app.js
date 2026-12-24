@@ -2,13 +2,17 @@ import { initMotion } from "./ui/motion.js";
 import { initRouter } from "./ui/router.js";
 import { initMenu } from "./ui/menu.js";
 import { initScroll } from "./ui/scroll.js";
-import { initReveal } from "./ui/reveal.js";
-import { initClockTyping } from "./ui/typing.js";
+import { initLoops } from "./ui/loops.js";
+import { initFlashlight } from "./ui/flashlight.js";
+import { initFall } from "./ui/fall.js";
+import { initLevels } from "./ui/levels.js";
+import { initNight } from "./ui/night.js";
+import { initCreatures } from "./ui/creatures.js";
+import { initSound } from "./ui/sound.js";
+import { initTheater } from "./ui/theater.js";
 import { initViewer } from "./ui/viewer.js";
-import { initGallery } from "./ui/gallery.js";
 import { initControls } from "./ui/controls.js";
 import { initDownload } from "./ui/download.js";
-import { initEffects, resetEffects } from "./ui/effects.js";
 
 function getStorage() {
   try {
@@ -18,26 +22,28 @@ function getStorage() {
   }
 }
 
-const scroll = initScroll();
+// Styles that need JavaScript wait for this class,
+// so the page is complete if the script never runs.
+document.body.classList.add("is-ready");
+
+const sound = initSound();
+const loops = initLoops();
+const night = initNight(sound);
+const viewer = initViewer();
+const levels = initLevels(viewer, sound);
+const fall = initFall();
 
 initMotion(getStorage(), (reduced) => {
-  if (reduced) {
-    scroll.resetParallax();
-    resetEffects();
-  }
+  loops.setAllowed(!reduced);
+  night.setAllowed(!reduced);
+  fall.setAllowed(!reduced);
 });
-
-const viewer = initViewer();
 
 initRouter();
 initMenu();
-initGallery(viewer);
+initFlashlight();
+initCreatures();
+initTheater(sound);
 initControls(() => viewer.isOpen());
 initDownload();
-initEffects();
-initReveal();
-initClockTyping();
-
-// The reveal animation only hides content once this script has run,
-// so the page is never empty if something fails before this point.
-document.body.classList.add("is-ready");
+initScroll([levels.update, fall.update]);

@@ -2,18 +2,19 @@
 // Anything else in the URL hash is cleaned, so a typo never leaves a broken link.
 
 export const SECTION_IDS = Object.freeze([
-  "home", "news", "game", "levels", "story", "gallery",
-  "controls", "download", "credits", "privacy", "terms",
+  "home", "story", "levels", "level-0", "level-1", "level-2", "level-3", "creatures",
+  "trailer", "game", "controls", "news", "download", "credits", "privacy", "terms",
 ]);
 
-// Old Spanish hashes from the first version of the page.
+// Old addresses from earlier versions of the page.
 export const LEGACY_IDS = Object.freeze({
   inicio: "home",
   novedad: "news",
   juego: "game",
   niveles: "levels",
   historia: "story",
-  galeria: "gallery",
+  galeria: "levels",
+  gallery: "levels",
   controles: "controls",
   descarga: "download",
   creditos: "credits",

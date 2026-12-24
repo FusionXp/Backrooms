@@ -8,7 +8,7 @@
 
 <br>
 
-<a href="https://github.com/FusionXp/Backrooms/releases/download/v0.4/Backrooms_Beta_0.4.rar"><img src="https://img.shields.io/badge/Download-Beta_0.4-F2E6A6?style=for-the-badge&labelColor=0B0B14" alt="Download Beta 0.4"></a>
+<a href="https://github.com/FusionXp/Backrooms/releases/download/v0.5/Backrooms_Beta_0.5.zip"><img src="https://img.shields.io/badge/Download-Beta_0.5-F2E6A6?style=for-the-badge&labelColor=0B0B14" alt="Download Beta 0.5"></a>
 <a href="https://fusionxp.github.io/Backrooms/"><img src="https://img.shields.io/badge/Official-website-00F0FF?style=for-the-badge&labelColor=0B0B14" alt="Official website"></a>
 <img src="https://img.shields.io/badge/Price-Free-FF2E63?style=for-the-badge&labelColor=0B0B14" alt="Free">
 
@@ -33,7 +33,8 @@ This repository holds **the landing page** (Spanish) and links to the game downl
 Genre:      Psychological horror · Survival horror
 Platform:   Windows 10/11 (64-bit)
 Engine:     Godot Engine
-Version:    Beta 0.4
+Version:    Beta 0.5
+Age:        18+ (blood and violence, can be reduced in the options)
 Price:      Free
 ```
 
@@ -43,30 +44,32 @@ Price:      Free
 |---|---|
 | Changing maze | Every run generates new corridors. |
 | Night-vision camera | Sees in the dark and rewinds what happened behind you. It sometimes fails and needs a hit. |
-| 4-minute flashlight | The battery does not recharge. |
+| Flashlight with batteries | It runs out. Spare batteries are hidden in the levels. |
+| Inventory | Five slots for batteries and almond water (keys 1 to 5). |
+| 3D cutscenes | Seven scenes made inside the game engine. |
 | Sound that follows you | Whispers, footsteps that are not yours and recorded voices. Play with headphones. |
 | Four creatures | Every level has its own monster and its own way of hunting. |
-| Sanity | When it drops: hallucinations and blackouts. |
+| Sanity | When it drops: hallucinations and blackouts. Almond water calms you down. |
 
 | Level | Name | Goal | Creature |
 |:-:|---|---|---|
-| `00` | **The Lobby** | Turn on 3 light boxes to open the exit | The shadow that gets closer |
+| `00` | **The Lobby** | Turn on 3 light boxes to open the exit | The Shadow |
 | `01` | **Habitable Zone** | Survive between storage rooms and offices | The Smiler |
 | `02` | **The Pools** | Dive, hide and find the drain | The Drowned |
-| `03` | **Lights Out** (new) | Follow 3 radios, ignore the voices, reach the elevator | The Imitators |
+| `03` | **Lights Out** | Follow 3 radios, ignore the voices, reach the elevator | The Imitators |
 
 <table>
   <tr>
-    <td><img src="img/level0-corridor.jpg" alt="Level 0: a creature at the end of a yellow corridor"></td>
-    <td><img src="img/level1-safe-zone.jpg" alt="Level 1: the safe zone"></td>
+    <td><img src="img/level0-corridor.webp" alt="Level 0: a creature at the end of a yellow corridor"></td>
+    <td><img src="img/level1-dock.webp" alt="Level 1: the loading dock"></td>
   </tr>
   <tr>
     <td align="center"><sub>Level 0 · The Lobby</sub></td>
     <td align="center"><sub>Level 1 · Habitable Zone</sub></td>
   </tr>
   <tr>
-    <td><img src="img/level2-pools.jpg" alt="Level 2: flooded pools"></td>
-    <td><img src="img/level3-pipe.jpg" alt="Level 3: the pipe you fell through"></td>
+    <td><img src="img/level2-pools.webp" alt="Level 2: flooded pools"></td>
+    <td><img src="img/level3-imitator.webp" alt="Level 3: an Imitator seen with night vision"></td>
   </tr>
   <tr>
     <td align="center"><sub>Level 2 · The Pools</sub></td>
@@ -76,9 +79,9 @@ Price:      Free
 
 ## How to play
 
-1. Download **[Backrooms_Beta_0.4.rar](https://github.com/FusionXp/Backrooms/releases/download/v0.4/Backrooms_Beta_0.4.rar)** (228 MB).
-2. Extract the `.rar` file (Windows 11 opens it natively; on Windows 10 use WinRAR or 7-Zip).
-3. Open `Backrooms - Bigotes Group.exe`.
+1. Download **[Backrooms_Beta_0.5.zip](https://github.com/FusionXp/Backrooms/releases/download/v0.5/Backrooms_Beta_0.5.zip)** (541 MB).
+2. Extract the `.zip` file (right click, "Extract all").
+3. Open `Backrooms.exe`.
 4. If the blue "Windows protected your PC" screen appears, click "More info" and then "Run anyway". It shows up for most new indie games that are not signed with a paid certificate.
 
 Only download the game from this repository or from the [official page](https://fusionxp.github.io/Backrooms/).
@@ -87,13 +90,13 @@ Only download the game from this repository or from the [official page](https://
 <summary>Check that the file is the official one (SHA-256)</summary>
 
 ```
-c3dc6737491a687c1033e8edcc76b752c9277d2e2c01ed95e55e0d132ee2c922
+5e0c85bd7a598686026918b596b092df4ac5ae46f52c9b4fe4bcf157aa96f50d
 ```
 
 In PowerShell, inside the folder with the file:
 
 ```
-Get-FileHash Backrooms_Beta_0.4.rar
+Get-FileHash Backrooms_Beta_0.5.zip
 ```
 
 </details>
@@ -103,13 +106,15 @@ Get-FileHash Backrooms_Beta_0.4.rar
 | `W A S D` | Walk | `F` | Flashlight |
 | `Shift` | Run (makes noise) | `C` | Video camera |
 | `Ctrl` | Walk slowly · dive | `N` | Night vision |
-| `Space` | Swim up | `G` | Hit the camera when it fails |
+| `Space` | Swim up · skip the scene | `G` | Hit the camera when it fails |
 | `Q` / `E` | Lean around corners | `TAB` | Show the objective |
-| `Click` | Use · pick up | `R` | Rewind the camera (Level 3) |
-| `Esc` | Pause | `Right click` | Throw a light stick (Level 3) |
+| `Click` | Use · pick up | `R` | Rewind the camera |
+| `1` to `5` | Use the inventory | `Right click` | Throw a light stick |
+| `F2` | Change quality | `F11` | Full screen |
+| `Esc` | Pause | | |
 
-Minimum: Windows 10 64-bit, 4-core CPU, 8 GB RAM, Vulkan GPU with 2 GB (GTX 1050 or similar), 700 MB free.
-Recommended: Windows 11, 6-8 cores, 16 GB RAM, GTX 1660 / RTX 3050 or better, headphones.
+Estimated minimum (not measured on every machine): Windows 10 64-bit, 4-core CPU, 8 GB RAM, Vulkan GPU with 2 GB (GTX 1050 or similar), 1.6 GB free (zip plus extracted game).
+Estimated recommended: Windows 11, 6-8 cores, 16 GB RAM, GTX 1660 / RTX 3050 or better, headphones.
 
 ---
 
@@ -119,43 +124,50 @@ A static page: plain HTML, CSS and JavaScript (ES modules). No framework, no bui
 
 ### Features
 
-- Dark horror look with film grain, hero parallax, glitch title and a typed clock in the story.
-- Level cards and a filterable gallery that open in an image viewer (native `<dialog>`: Escape key, focus trap, swipe on phones, arrow keys).
-- Keyboard section: press a key and it lights up on the page.
-- Download block with the SHA-256 check and a "copy" button.
-- "Reduce animations" switch. It also follows the system setting `prefers-reduced-motion`.
-- Current section underlined in the menu; clickable logo; skip link; mobile menu.
-- Unknown addresses go to a friendly `404.html`; unknown or old Spanish `#hashes` are cleaned or mapped to the new ones.
+- **The fall:** scrolling plays the opening scene of the game frame by frame on a canvas (110 pictures, about 2 MB, loaded only when you get close).
+- **Four levels, one per screen.** Each one stays for a moment and the next one covers it, like falling a floor. Every level has its own light, looping footage of the game and several places to visit.
+- **Level 3 is playable:** the pointer, the finger or the arrow keys move a camera with night vision. The Imitator freezes while you look at it and gets closer when you do not. The rules are plain functions in `js/lib/night.js`, with tests.
+- Ambient music of each level, composed for the game. Off by default and not downloaded until the visitor turns it on.
+- The four creatures with how they hunt and how to survive them.
+- Trailer in a dialog: nothing downloads or sounds before pressing play.
+- A keyboard that lights up with the real keys and explains each one.
+- Image viewer on the native `<dialog>`: Escape key, focus trap, swipe on phones, arrow keys.
+- "Reduce animations" switch in the footer. It also follows `prefers-reduced-motion`: the fall becomes three pictures, the videos stop and Level 3 shows the lit room.
+- Everything can be read without JavaScript.
+- Unknown addresses go to a friendly `404.html`; unknown or old `#hashes` are cleaned or mapped to the new ones.
 
 ### Folder structure
 
 ```
 index.html            the page (Spanish text, English code)
 404.html              page for unknown addresses
-css/                  one file per topic (tokens, base, header, hero, gallery, viewer...)
-fonts/                Special Elite and Inter, self-hosted (no Google Fonts)
-img/                  screenshots, icons, grain texture
+css/                  one file per topic (tokens, base, hero, fall, levels, night, creatures...)
+fonts/                Special Elite, Barlow and Barlow Condensed, self-hosted (no Google Fonts)
+img/                  screenshots, portraits and posters (WebP)
+img/fall/             the 110 frames of the opening scene
+media/                trailer and silent loops (H.264), ambient music (MP3)
 js/
   config.js           release data (version, date, size, link, SHA-256), site url, timings
   app.js              starts everything
-  data/               screenshot list
-  lib/                pure functions (routes, gallery helpers, date format)
+  data/               screenshots and keyboard layout
+  lib/                pure functions (routes, fall, night, gallery, date format)
   services/           preferences saved in the browser
-  ui/                 one module per behavior (menu, scroll, viewer, gallery, effects...)
+  ui/                 one module per behavior
 tests/                node:test checks
 ```
 
 ### Publishing a new version
 
-1. Create the GitHub release and upload the `.rar`.
+1. Create the GitHub release and upload the `.zip`.
 2. Edit **`js/config.js`**: `version`, `date`, `sizeMb`, `fileName`, `url`, `sha256`.
-3. Update the same values in `index.html` (download box, changelog, hero note) and in this README.
-4. Add the new screenshots to `js/data/screenshots.js` and `img/`.
+3. Update the same values in `index.html` (cover note, download section, history) and in this README.
+4. Add the new screenshots to `js/data/screenshots.js` and `img/`, and the videos to `media/`.
 5. Run `npm test`. It fails if the page, the README and `config.js` disagree, or if a link or image is broken.
 
 ### Security
 
-- `Content-Security-Policy` in a `<meta>` tag: `default-src 'none'`, scripts, styles, fonts and images only from the same origin. No inline scripts or styles, no `eval`.
+- `Content-Security-Policy` in a `<meta>` tag: `default-src 'none'`, scripts, styles, fonts, images, videos and music only from the same origin, and no network requests from the code (`connect-src 'none'`). No inline scripts or styles, no `eval`.
+- Trusted Types are required and no policy is allowed, so the browser itself refuses any attempt to write HTML from JavaScript.
 - No `innerHTML` anywhere (ESLint blocks it); elements are built with `textContent`.
 - External links use `rel="noopener noreferrer"`. Referrer policy: `strict-origin-when-cross-origin`.
 - Hash routes are checked against a whitelist.
@@ -180,7 +192,6 @@ The `404.html` file uses `<base href="/Backrooms/">`, so it only previews correc
 
 - English version of the page.
 - Show the version and download link from `config.js` automatically (needs a small build step, so it is not done yet).
-- Screenshots as WebP.
 
 ---
 

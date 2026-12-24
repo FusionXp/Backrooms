@@ -1,24 +1,13 @@
-/* News block */
+/* What is new: printed on the wallpaper color of the first level */
 
-.news {
-  max-width: 1180px; margin: 0 auto; padding: 100px 24px 40px;
-  display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px; align-items: center;
-}
-.news-image { position: relative; display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 80px rgba(111, 214, 189, 0.12); cursor: zoom-in; }
-.news-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s ease; }
-.news-image:hover img { transform: scale(1.05); }
-.blackout {
-  position: absolute; inset: 0; pointer-events: none; background: #000; opacity: 0;
-  animation: blackout 7s steps(1) infinite;
-}
-@keyframes blackout {
-  0%, 62%, 64%, 66%, 73%, 100% { opacity: 0; }
-  63%, 65% { opacity: 0.85; }
-  67%, 72% { opacity: 0.95; }
-}
-.eyebrow { color: var(--aqua); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; margin: 0 0 6px; }
-.news-text h2::after { background: var(--aqua); }
-.news-text p { color: #c8c0b0; }
-.bullet-list { list-style: none; padding: 0; margin: 18px 0 26px; }
-.bullet-list li { position: relative; padding-left: 26px; margin-bottom: 10px; color: #bdb4a4; }
-.bullet-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 10px var(--aqua); }
+.news { background: var(--lobby); color: var(--ink); padding-block: var(--gap); }
+.news-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); align-items: start; }
+.news-lead > p { margin: 18px 0 30px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); }
+.news-lead img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 62% 50%; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { padding: 22px 0 24px; border-top: 3px solid var(--ink); }
+.news-list h3 { font-size: clamp(2rem, 3.2vw, 3.3rem); line-height: 0.95; margin-bottom: 10px; }
+.news-list p { margin: 0; font-size: 1.2rem; }
+.news ::selection { background: var(--ink); color: var(--lobby); }
+@media (min-width: 901px) { .news-lead { position: sticky; top: 90px; } }
+@media (max-width: 900px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }

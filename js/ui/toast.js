@@ -6,7 +6,7 @@ let timer = 0;
 export function showToast(text) {
   const box = byId("toast");
   box.textContent = text;
-  box.classList.remove("is-hidden");
+  box.hidden = false;
   clearTimeout(timer);
-  timer = setTimeout(() => box.classList.add("is-hidden"), TIMING.toastMs);
+  timer = setTimeout(() => { box.hidden = true; }, TIMING.toastMs);
 }

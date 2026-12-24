@@ -16,13 +16,11 @@ export function initDownload() {
   let timer = 0;
 
   link.addEventListener("click", () => {
-    link.classList.add("is-downloading");
-    label.textContent = "Tu descarga está empezando…";
+    label.textContent = "La descarga está empezando";
     showToast("Gracias por jugar BACKROOMS. No mires atrás.");
     clearTimeout(timer);
     timer = setTimeout(() => {
-      link.classList.remove("is-downloading");
-      label.textContent = `Descargar ${RELEASE.fileName}`;
+      label.textContent = `Descargar la Beta ${RELEASE.version}`;
     }, TIMING.downloadFeedbackMs);
   });
 
@@ -32,7 +30,7 @@ export function initDownload() {
       showToast("Huella copiada");
     } catch {
       selectText(byId("hash-text"));
-      showToast("No se pudo copiar, ya quedó seleccionada: usa Ctrl+C");
+      showToast("No se pudo copiar, pero ya quedó seleccionada: usa Ctrl+C");
     }
   });
 }

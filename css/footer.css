@@ -1,23 +1,19 @@
-/* Credits, footer and back-to-top button */
+/* Credits and footer */
 
-.credits-list { display: flex; gap: 60px; flex-wrap: wrap; }
-.credits p { font-size: 1.05rem; }
-.legal p { color: #a9a090; max-width: 760px; }
-.legal h2 { font-size: 1.6rem; }
+.credits { padding-block: calc(var(--gap) * 0.8); background: var(--carbon); }
+.credits h2 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); max-width: 13em; }
+.credits-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 26px clamp(24px, 4vw, 64px); margin: clamp(30px, 4vw, 60px) 0 0; }
+.credits-list dt { font-family: var(--font-head); font-weight: 600; font-size: 1.35rem; color: var(--lobby); }
+.credits-list dd { margin: 2px 0 0; }
 
-.site-footer { text-align: center; padding: 50px 20px 40px; border-top: 1px solid #1f1b17; color: var(--muted); font-size: 0.9rem; margin-top: 40px; }
-.footer-logo { image-rendering: pixelated; opacity: 0.85; height: auto; transition: transform 0.4s, opacity 0.4s; }
-.footer-logo:hover { transform: scale(1.1) rotate(-3deg); opacity: 1; }
-.site-footer nav { display: flex; gap: 18px; justify-content: center; margin-top: 10px; }
+.site-footer { padding-block: clamp(48px, 6vw, 90px); font-size: 1.0625rem; color: var(--muted); }
+.footer-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(36px, 6vw, 110px); }
+.footer-brand img { image-rendering: pixelated; margin-bottom: 18px; }
+.footer-brand a { display: inline-block; padding-block: 6px; }
+.site-footer h2 { font-size: 1.7rem; color: #fff; letter-spacing: 0; margin-bottom: 14px; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
-.back-to-top {
-  position: fixed; right: 22px; bottom: 22px; z-index: 41;
-  width: 46px; height: 46px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--red); color: #fff; text-decoration: none; font-size: 1.3rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-  opacity: 0; transform: translateY(20px) scale(0.8); pointer-events: none;
-  transition: opacity 0.3s, transform 0.3s, background 0.2s;
-}
-.back-to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
-.back-to-top:hover { background: var(--red-light); }
+/* 404 page */
+.not-found { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding: var(--gutter); background: #000 url("../img/fall-floor.webp") 60% 50% / cover no-repeat; }
+.not-found h1 { font-size: clamp(3.6rem, 12vw, 12rem); line-height: 0.82; color: #fff; text-shadow: 0 0 60px #000; }
+.not-found p { margin: 0; font-size: 1.35rem; color: #fff; text-shadow: 0 0 14px #000, 0 0 4px #000; }

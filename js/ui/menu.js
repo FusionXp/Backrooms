@@ -6,9 +6,8 @@ export function initMenu() {
 
   function setOpen(open) {
     menu.classList.toggle("is-open", open);
-    toggle.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.textContent = open ? "Cerrar" : "Menú";
   }
 
   toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
@@ -24,7 +23,7 @@ export function initMenu() {
     }
   });
 
-  window.matchMedia("(min-width: 1101px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
     if (event.matches) setOpen(false);
   });
 }

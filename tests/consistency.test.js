@@ -3,12 +3,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { RELEASE, SITE } from "../js/config.js";
+import { fileURLToPath } from "node:url";
+import { FALL, RELEASE, SITE } from "../js/config.js";
+import { ROWS } from "../js/data/keyboard.js";
 import { SECTION_IDS } from "../js/lib/routes.js";
 import { SCREENSHOTS } from "../js/data/screenshots.js";
 import { formatDate } from "../js/lib/format.js";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
 const html = read("index.html");
 const readme = read("README.md");
@@ -49,11 +51,10 @@ test("every internal link points to a section that exists", () => {
 test("the download data in index.html matches config.js", () => {
   assert.ok(html.includes(`href="${RELEASE.url}"`), "download link");
   assert.ok(html.includes(`>${RELEASE.sha256}</code>`), "SHA-256 text");
-  assert.ok(html.includes(`<span class="btn-label">Descargar ${RELEASE.fileName}</span>`), "button label");
+  assert.ok(html.includes(`<span class="btn-label">Descargar la Beta ${RELEASE.version}</span>`), "button label");
   assert.ok(html.includes(`Get-FileHash .\\${RELEASE.fileName}`), "PowerShell command");
-  assert.ok(html.includes(`<span>Versión</span> ${RELEASE.version} (beta)`), "version");
-  assert.ok(html.includes(`<span>Actualizado</span> ${formatDate(RELEASE.date)}`), "date");
-  assert.ok(html.includes(`<span>Tamaño</span> ${RELEASE.sizeMb} MB`), "size");
+  assert.ok(html.includes(`${RELEASE.fileName}, ${RELEASE.sizeMb} MB`), "file and size");
+  assert.ok(html.includes(`Actualizado el ${formatDate(RELEASE.date)}`), "date");
   assert.ok(html.includes(`Beta ${RELEASE.version}`), "title");
 });
 
@@ -76,13 +77,13 @@ test("share tags point to the right site and the newest level", () => {
   assert.ok(html.includes(`content="${SITE.url}img/cover.jpg"`));
   const ogDescription = /property="og:description" content="([^"]+)"/.exec(html)[1];
   assert.ok(ogDescription.includes("Luces Apagadas"));
-  assert.ok(!ogDescription.includes("Piscinas"));
+  assert.ok(ogDescription.includes(RELEASE.version));
 });
 
 test("every screenshot file exists and the levels in the page use known screenshots", () => {
   for (const shot of SCREENSHOTS) assert.ok(existsSync(join(root, shot.file)), shot.file);
-  const opens = [...html.matchAll(/data-open="([^"]+)"/g)].map((match) => match[1]);
-  assert.ok(opens.length >= 5);
+  const opens = [...html.matchAll(/data-(?:shot|gallery)="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(opens.length >= 10);
   const ids = SCREENSHOTS.map((shot) => shot.id);
   assert.deepEqual(opens.filter((id) => !ids.includes(id)), []);
 });
@@ -97,7 +98,7 @@ test("every local file referenced by the HTML and CSS exists", () => {
     if (!existsSync(join(root, path))) missing.push(`${from || "."}: ${ref}`);
   };
   for (const file of ["index.html", "404.html"]) {
-    for (const match of read(file).matchAll(/(?:src|href)="([^"]+)"/g)) check("", match[1]);
+    for (const match of read(file).matchAll(/(?:src|href|poster)="([^"]+)"/g)) check("", match[1]);
   }
   for (const file of listFiles("css")) {
     for (const match of read(file).matchAll(/url\("?([^")]+)"?\)/g)) check("css", match[1]);
@@ -118,6 +119,7 @@ test("the Content-Security-Policy is strict", () => {
     assert.ok(!csp.includes("unsafe-inline"), `${file}: unsafe-inline`);
     assert.ok(!csp.includes("unsafe-eval"), `${file}: unsafe-eval`);
     assert.ok(csp.includes("default-src 'none'"), `${file}: default-src`);
+    if (file === "index.html") assert.ok(csp.includes("require-trusted-types-for 'script'"), "trusted types");
     assert.ok(!/https?:/.test(csp), `${file}: external hosts`);
   }
 });
@@ -165,4 +167,58 @@ test("the page has exactly one h1 and no heading level is skipped", () => {
   const levels = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
   assert.equal(levels.filter((level) => level === 1).length, 1);
   for (let i = 1; i < levels.length; i++) assert.ok(levels[i] - levels[i - 1] <= 1, `jump at heading ${i}`);
+});
+
+test("the videos are allowed by the CSP, stay local and never start with sound", () => {
+  const csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
+  assert.ok(csp.includes("media-src 'self'"));
+  const videos = [...html.matchAll(/<video\b[^>]*>/g)].map((match) => match[0]);
+  assert.ok(videos.length >= 5);
+  for (const tag of videos) {
+    assert.ok(!/\bautoplay\b/.test(tag), "autoplay");
+    assert.ok(tag.includes('preload="none"'), "preload");
+    assert.ok(/\bposter="/.test(tag), "poster");
+  }
+  for (const tag of videos.filter((video) => !video.includes('id="trailer-video"'))) {
+    assert.ok(/\bmuted\b/.test(tag) && /\bdata-loop\b/.test(tag), tag);
+  }
+});
+
+test("the adult warning is on the page and no old claim is left", () => {
+  assert.ok(html.includes("mayores de 18"));
+  for (const old of [".rar", "no se recarga y", "Linterna de 4 minutos", "Bigotes Group.exe", "TRAILER_SECONDS"]) {
+    assert.ok(!html.includes(old), old);
+  }
+});
+
+test("the site stays light", () => {
+  const files = ["css", "fonts", "img", "js", "media"].flatMap(listFiles);
+  for (const file of files) assert.ok(statSync(join(root, file)).size < 20 * 1024 * 1024, file);
+  for (const shot of SCREENSHOTS) assert.ok(statSync(join(root, shot.file)).size < 300 * 1024, shot.file);
+  const fall = listFiles("img/fall");
+  assert.equal(fall.length, FALL.frames);
+  const total = fall.reduce((sum, file) => sum + statSync(join(root, file)).size, 0);
+  assert.ok(total < 3 * 1024 * 1024, `fall frames: ${total}`);
+});
+
+test("every local file named in the page or in the styles exists", () => {
+  const used = [...html.matchAll(/(?:src|href|poster)="((?:img|css|js|media|fonts)\/[^"]+)"/g)].map((match) => match[1]);
+  const cssFiles = listFiles("css");
+  for (const file of cssFiles) {
+    for (const match of read(file).matchAll(/url\("\.\.\/([^"]+)"\)/g)) used.push(match[1]);
+    if (file !== join("css", "motion.css")) assert.ok(html.includes(file.replaceAll("\\", "/")), `${file} is not linked`);
+  }
+  assert.ok(used.length > 40);
+  assert.deepEqual(used.filter((file) => !existsSync(join(root, file))), []);
+});
+
+test("every key drawn on the keyboard has an explanation", () => {
+  const explained = [...html.matchAll(/data-keys="([^"]+)"/g)].flatMap((match) => match[1].split(" "));
+  const drawn = ROWS.flat().map(([id]) => id).filter(Boolean);
+  assert.deepEqual([...drawn].sort(), [...explained].sort());
+});
+
+test("nothing private is published", () => {
+  const text = [html, readme, read("404.html"), ...listFiles("js").map(read)].join("\n");
+  for (const pattern of [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, /C:\\Users/i, /\+593/]) assert.ok(!pattern.test(text), String(pattern));
 });

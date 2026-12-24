@@ -1,81 +1,31 @@
-/* Hero */
+/* Cover. The title is painted on the dark and the pointer is the flashlight. */
 
-.hero {
-  position: relative; min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center; justify-content: flex-end;
-  padding: 110px 8vw 80px;
-  overflow: hidden;
-}
-.hero-bg {
-  position: absolute; inset: -40px 0 0 0;
-  background: linear-gradient(270deg, rgba(5,4,3,0.96) 0%, rgba(5,4,3,0.7) 45%, rgba(5,4,3,0.15) 75%, rgba(5,4,3,0.5) 100%), url("../img/cover.jpg") 15% center / cover;
-  transform: scale(1.08);
-  animation: zoom-in 20s ease-in-out infinite alternate;
-  will-change: transform, scale;
-}
-@keyframes zoom-in { from { scale: 1; } to { scale: 1.12; } }
-.hero::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px;
-  background: linear-gradient(transparent, var(--black));
-  pointer-events: none;
-}
-.fog {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 30% 80%, rgba(201,178,92,0.12), transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(142,17,17,0.14), transparent 55%);
-  animation: fog-drift 14s ease-in-out infinite alternate;
-}
-@keyframes fog-drift { from { transform: translateX(-3%) scale(1); } to { transform: translateX(3%) scale(1.08); } }
-.hero-text { position: relative; z-index: 2; max-width: 620px; transition: transform 0.3s ease-out; }
-.badge {
-  display: inline-block; margin: 0 0 18px;
-  padding: 6px 14px; border-radius: 30px;
-  background: rgba(111, 214, 189, 0.12); border: 1px solid rgba(111, 214, 189, 0.5);
-  color: var(--aqua); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(111, 214, 189, 0.35); } 50% { box-shadow: 0 0 0 10px rgba(111, 214, 189, 0); } }
-.studio { color: var(--muted); letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; margin: 0; }
-.title { position: relative; font-size: clamp(3rem, 11vw, 7rem); margin: 6px 0; color: #efe3c2; text-shadow: 0 0 22px rgba(201,178,92,0.25), 3px 0 rgba(194,35,35,0.45), -3px 0 rgba(60,120,200,0.2); }
-.title::before, .title::after {
-  content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
-}
-.title::before { color: var(--red-light); animation: glitch-a 5s infinite; }
-.title::after { color: #5fa8ff; animation: glitch-b 5s infinite; }
-@keyframes glitch-a {
-  0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  91% { opacity: 0.7; transform: translate(-6px, 2px); clip-path: inset(20% 0 55% 0); }
-  93% { opacity: 0.7; transform: translate(5px, -2px); clip-path: inset(60% 0 10% 0); }
-}
-@keyframes glitch-b {
-  0%, 91%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  92% { opacity: 0.6; transform: translate(6px, -1px); clip-path: inset(40% 0 30% 0); }
-  94% { opacity: 0.6; transform: translate(-4px, 1px); clip-path: inset(5% 0 75% 0); }
-}
-.flicker { animation: flicker 6s infinite; }
-@keyframes flicker {
-  0%, 92%, 100% { opacity: 1; }
-  93% { opacity: 0.3; }
-  94% { opacity: 1; }
-  96% { opacity: 0.5; }
-  97% { opacity: 1; }
-}
-.tagline { font-family: var(--font-display); font-size: 1.4rem; color: var(--red-text); margin: 0 0 14px; }
-.summary { color: #c8c0b0; font-size: 1.05rem; }
-.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-.hero-note { color: var(--muted); font-size: 0.85rem; margin-top: 16px; }
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding: 100px var(--gutter) clamp(24px, 4.5vh, 52px); overflow: hidden; isolation: isolate; }
+.hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0) 62%), linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 18%); }
+.hero-text { width: 100%; max-width: 1700px; margin-inline: auto; }
 
-.appear { opacity: 0; transform: translateY(24px); animation: rise 0.9s ease forwards; }
-.hero-text > :nth-child(1) { animation-delay: 0.2s; }
-.hero-text > :nth-child(2) { animation-delay: 0.4s; }
-.hero-text > :nth-child(4) { animation-delay: 0.8s; }
-.hero-text > :nth-child(5) { animation-delay: 1.0s; }
-.hero-text > :nth-child(6) { animation-delay: 1.2s; }
-.hero-text > :nth-child(7) { animation-delay: 1.4s; }
-@keyframes rise { to { opacity: 1; transform: none; } }
-
-.scroll-hint {
-  position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%);
-  width: 28px; height: 46px; border: 2px solid rgba(216, 210, 196, 0.5); border-radius: 16px;
+.title {
+  font-family: var(--font-title); font-weight: 400; font-size: clamp(3.3rem, 17.1vw, 19rem); line-height: 0.8; letter-spacing: -0.035em; white-space: nowrap;
+  margin: 0 0 0 -0.035em; padding-top: 0.12em; color: #f6e7b4;
 }
-.scroll-hint span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--text); animation: wheel 1.8s ease-in-out infinite; }
-@keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 80%, 100% { opacity: 0; transform: translateY(16px); } }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .title {
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: radial-gradient(circle clamp(180px, 30vw, 520px) at var(--light-x, 50%) var(--light-y, 30%), #fffdf2 0%, #ffe9a0 34%, #b98d22 74%, #7d5c12 100%);
+  }
+}
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 40px; margin-top: clamp(10px, 2vh, 26px); }
+.tagline { margin: 0; font-size: clamp(1.2rem, 1.75vw, 1.6rem); line-height: 1.35; color: #fff; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; grid-row: span 2; }
+.hero-note { margin: 0; color: var(--text); }
+
+:root[data-motion="full"] .title { animation: tube-on 1.5s linear both; }
+@keyframes tube-on { 0%, 12% { opacity: 0; } 14%, 20% { opacity: 0.75; } 22%, 52% { opacity: 0.08; } 60%, 100% { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .hero-video { object-position: 46% 50%; }
+  .hero-foot { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .hero-note { order: 3; }
+}
+@media (max-width: 560px) { .title { font-size: 17.6vw; } .actions .btn { flex: 1 1 100%; } }

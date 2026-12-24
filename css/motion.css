@@ -1,17 +1,5 @@
-/* Reduced motion: the visitor's own switch (data-motion on <html>) and the system setting */
+/* Reduced motion: system setting or the switch in the footer */
 
-html[data-motion="reduced"] *,
-html[data-motion="reduced"] *::before,
-html[data-motion="reduced"] *::after {
-  animation: none !important; transition: none !important; scroll-behavior: auto !important;
-}
-html[data-motion="reduced"] .appear,
-html[data-motion="reduced"] .shot,
-html[data-motion="reduced"] .reveal { opacity: 1 !important; transform: none !important; }
-html[data-motion="reduced"] .title::before,
-html[data-motion="reduced"] .title::after { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .appear, .shot, .reveal { opacity: 1 !important; transform: none !important; }
-}
+:root[data-motion="reduced"] { scroll-behavior: auto; }
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after { transition: none !important; animation: none !important; }
+@media (scripting: none) { html { scroll-behavior: auto; } }

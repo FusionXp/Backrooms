@@ -1,15 +1,4 @@
-// Pure helpers for the gallery and the image viewer.
-
-import { FILTERS } from "../data/screenshots.js";
-
-export function isValidFilter(filter) {
-  return FILTERS.includes(filter);
-}
-
-export function filterShots(shots, filter) {
-  if (!isValidFilter(filter) || filter === "all") return [...shots];
-  return shots.filter((shot) => shot.level === filter);
-}
+// Pure helpers for the image viewer.
 
 export function findIndexById(shots, id) {
   return shots.findIndex((shot) => shot.id === id);
@@ -22,7 +11,7 @@ export function wrapIndex(index, length) {
 }
 
 export function viewerCaption(shot, index, total) {
-  return `${shot.caption}   ·   ${index + 1} / ${total}`;
+  return `${shot.caption} (${index + 1} de ${total})`;
 }
 
 // -1 = previous image, 1 = next image, 0 = the finger did not move enough.
